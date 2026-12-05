@@ -943,10 +943,11 @@ function itemModal(id){
 }
 let deferredPrompt=null;
 function renderInstall(){
-  const el=$("inst"),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-  if(standalone){el.innerHTML="<p>Instalado. A Jornada abre direto da tela inicial e funciona offline.</p>";return;}
+  const el=$("inst"),inApp=/JornadaApk/.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(inApp||standalone){el.innerHTML="<p>App instalado. Funciona offline e seus dados ficam neste celular. Use o Grimório para fazer backup de vez em quando.</p>";return;}
   el.innerHTML=(deferredPrompt?`<button class="btn" id="bInst" style="margin-bottom:12px">INSTALAR APP</button>`:"")+
-   `<p>Na versão hospedada do app:</p><ul><li><b>iPhone (Safari):</b> Compartilhar → Adicionar à Tela de Início.</li><li><b>Android (Chrome):</b> menu ⋮ → Instalar app.</li></ul><p class="mute" style="margin-top:8px">Dentro do Claude o app não instala: abra o endereço hospedado. Para levar seus dados, use Copiar aqui e Importar lá.</p>`;
+   `<p><b>Android:</b> baixe o APK e abra o arquivo para instalar.</p><a class="btn" href="https://github.com/lexvndre/lek/raw/main/jornada/jornada.apk" style="text-decoration:none;margin:12px 0">BAIXAR APK</a>`+
+   `<p><b>iPhone (Safari):</b> abra lexvndre.github.io/lek/jornada → Compartilhar → Adicionar à Tela de Início.</p><p class="mute" style="margin-top:8px">Para levar seus dados: Copiar aqui no Grimório, Importar no app.</p>`;
   if($("bInst"))$("bInst").onclick=async()=>{try{deferredPrompt.prompt();await deferredPrompt.userChoice;}catch(e){}deferredPrompt=null;renderInstall();};
 }
 
