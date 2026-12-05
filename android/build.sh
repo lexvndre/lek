@@ -5,7 +5,7 @@ set -euxo pipefail
 cd "$(dirname "$0")/.."
 SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 BT="$SDK/build-tools/$(ls "$SDK/build-tools" | sort -V | tail -1)"
-JAR="$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)/android.jar"
+JAR="$(ls -d "$SDK"/platforms/android-[0-9][0-9] | sort -V | tail -1)/android.jar"
 VC="${VERSION_CODE:-1}"
 rm -rf build && mkdir -p build/obj build/dex
 python3 android/prep.py
@@ -22,5 +22,6 @@ cp build/base.apk build/unaligned.apk
 "$BT/zipalign" -f -p 4 build/unaligned.apk build/aligned.apk
 mkdir -p android/out
 cp build/aligned.apk android/out/jornada-unsigned.apk
-ls -la android/out/jornada-unsigned.apk
+cp "$BT/lib/apksigner.jar" android/out/apksigner.jar
+ls -la android/out/
 # A assinatura é feita fora do repositório público (a chave não fica aqui).
