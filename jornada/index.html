@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Jornada do Guerreiro</title>
+<meta name="claude:search" content="Um app pessoal de jejum e peso no estilo RPG de fantasia sombria. O usuário jura um jejum, acompanha uma lanterna subindo a montanha e vence chefes a cada fase, abre baús com itens raros e registra o peso numa aba de dragão. Um pacto sem açúcar mostra, fase por fase, o que muda no corpo. Lembra um diário de jejum gamificado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
@@ -139,12 +140,70 @@ textarea{resize:vertical}
       <div class="plaqs" id="plaqs"></div>
       <div id="acts"></div>
     </div>
+    <button class="frame sgMini" id="aMini" aria-label="Abrir o pacto do açúcar"></button>
     <div class="frame" id="bossF">
       <div class="ttl" id="bossT">COVIL ATUAL</div>
       <div class="boss"><div class="sg" id="bossS"></div><div style="flex:1"><h3 id="bossN"></h3><div class="hp" id="bossHp"><i id="bossBar"></i></div><p id="bossP"></p></div></div>
       <div id="bossW"></div>
       <div class="lore" id="lore"></div>
     </div>
+  </div>
+</section>
+
+<!-- ================= AÇÚCAR ================= -->
+<section class="view" id="v-acu">
+<style>
+.sgMini{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:var(--txt)}
+.sgMini .sg{width:52px;flex:none}
+.sgMini small{display:block;font:700 12px var(--disp);letter-spacing:.14em;color:#f3a0c0}
+.sgMini b{display:block;font:700 22px/1.15 var(--disp);color:#fff4dc;font-variant-numeric:tabular-nums}
+.sgMini span{display:block;font-size:15px;color:var(--mute)}
+.sgMini .go{margin-left:auto;font:700 22px var(--disp);color:var(--gold)}
+.sTmr{font-size:clamp(36px,11vw,54px)}
+.sTmr em{font-style:normal;color:#f3a0c0}
+.stg{display:grid;grid-template-columns:26px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.stg:last-child{padding-bottom:0}
+.stg::before{content:"";position:absolute;left:12px;top:24px;bottom:2px;width:2px;background:rgba(217,178,106,.16)}
+.stg:last-child::before{display:none}
+.stg .dot{width:18px;height:18px;margin:3px auto 0;border-radius:50%;border:2px solid rgba(217,178,106,.4);background:#0c0a12;position:relative;z-index:1}
+.stg.done .dot{background:var(--c);border-color:var(--c)}.stg.done::before{background:var(--c);opacity:.6}
+.stg.cur .dot{border-color:var(--c);box-shadow:0 0 0 4px rgba(0,0,0,.4),0 0 14px var(--c);animation:pulse 2.2s ease-in-out infinite}
+.stg small{display:block;font:700 12px var(--disp);letter-spacing:.1em;color:var(--gold)}
+.stg h4{font:700 17px/1.2 var(--disp);color:#fff4dc;margin-top:1px}
+.stg p{font-size:15px;color:#d8cdb5;margin-top:3px}
+.stg.fut h4{color:var(--mute)}.stg.fut p{color:var(--mute)}
+.stg.cur{--glow:1}.stg.cur h4{color:var(--c)}
+.feel{margin-top:12px;padding:12px;border:1px solid rgba(243,160,192,.4);background:rgba(243,160,192,.07);border-radius:3px;font-size:16px;color:#ecdcd8}
+.feel b{display:block;font:700 12px var(--disp);letter-spacing:.12em;color:#f3a0c0;margin-bottom:4px}
+.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.mile{text-align:center;border:1px solid var(--line);background:var(--p3);border-radius:3px;padding:8px 4px}
+.mile svg{width:44px;display:block;margin:0 auto 2px}
+.mile b{display:block;font:700 15px var(--disp);color:var(--txt)}
+.mile span{display:block;font:700 10px var(--disp);letter-spacing:.08em}
+.mile.got{border-color:var(--c);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 30%,transparent)}
+.mile.lock{opacity:.55}
+.rules{list-style:none;font-size:16px}
+.rules li{padding:6px 0 6px 24px;position:relative}
+.rules li::before{position:absolute;left:0;font-weight:700}
+.rules .no::before{content:"✕";color:var(--blood)}.rules .ok::before{content:"✓";color:#7bd389}
+</style>
+  <div class="wrap">
+    <div class="frame"><div class="ttl">PACTO DO AÇÚCAR <small id="aScope"></small></div>
+      <div class="tlbl" id="aLbl">SEM PACTO</div>
+      <div class="tmr sTmr" id="aTmr">0d 00:00:00</div>
+      <div class="tsub" id="aSub"></div>
+      <div class="plaqs" id="aPlaqs"></div>
+      <div id="aActs"></div></div>
+    <div class="frame" id="aNowF"><div class="ttl" id="aNowT">AGORA NO SEU CORPO</div>
+      <div class="boss"><div class="sg" id="aSig"></div><div style="flex:1"><h3 id="aFoe"></h3><div class="hp" id="aHp"><i id="aBar"></i></div><p id="aFoeP"></p></div></div>
+      <div class="lore" id="aLore"></div><div id="aFeel"></div></div>
+    <div class="frame"><div class="ttl">A TRILHA SEM AÇÚCAR</div><div id="aTrail"></div></div>
+    <div class="frame"><div class="ttl">MARCOS <small>cada um abre um baú</small></div><div class="miles" id="aMiles"></div></div>
+    <div class="frame"><div class="ttl">REGRAS DO PACTO</div><ul class="rules" id="aRules"></ul>
+      <span class="lbl">O que entra no pacto</span><div class="opt" id="aScopeO"></div>
+      <span class="lbl">Açúcar que você tomava por dia (kcal)</span><input id="aBase" type="number" inputmode="numeric" min="50" max="3000">
+      <p class="mute" style="font-size:15px;margin-top:6px">1 lata de refri ≈ 150 kcal · copo de 200 ml de refri ≈ 85 · café de copo com 2 colheres de açúcar ≈ 45.</p></div>
+    <div class="frame"><div class="ttl">CRÔNICA DO PACTO</div><div class="kpis" id="aKpis" style="margin-top:0"></div><ul class="hist" id="aHist" style="margin-top:12px"></ul></div>
   </div>
 </section>
 
@@ -304,8 +363,8 @@ details.how p{margin:8px 0;color:#d8cdb5;font-size:16px}
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(12,10,18,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{min-height:62px;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 11px var(--disp);letter-spacing:.08em;color:var(--mute)}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{min-height:62px;padding:9px 0 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 10px var(--disp);letter-spacing:.03em;color:var(--mute);white-space:nowrap}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 nav button.on{color:var(--gold2)}nav button.on svg{filter:drop-shadow(0 0 6px rgba(243,216,153,.7))}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(5,4,8,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
@@ -350,6 +409,7 @@ nav button.on{color:var(--gold2)}nav button.on svg{filter:drop-shadow(0 0 6px rg
 </style>
 <nav><div class="in">
   <button class="on" data-v="jor"><svg viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M9 8V3l4 1.5L9 6"/></svg>JORNADA</button>
+  <button data-v="acu"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/><path d="M3 3l18 18" stroke-width="2"/></svg>AÇÚCAR</button>
   <button data-v="cam"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/><path d="M9 8h6M9 11h6"/></svg>CAMPANHA</button>
   <button data-v="dra"><svg viewBox="0 0 24 24"><path d="M12 2c3 5 7 7 7 12a7 7 0 0 1-14 0c0-3 2-5 3-7 1 3 2 4 4 4 0-3-1-6 0-9z"/></svg>DRAGÃO</button>
   <button data-v="her"><svg viewBox="0 0 24 24"><path d="M5 13c0-6 3-9 7-9s7 3 7 9v7h-5v-5h-4v5H5z"/><path d="M8 11h8"/></svg>HERÓI</button>
@@ -364,14 +424,21 @@ nav button.on{color:var(--gold2)}nav button.on svg{filter:drop-shadow(0 0 6px rg
 const KEY="jornada-guerreiro-v1";
 const DEFAULT={v:3,updatedAt:0,
   settings:{goalFat:2.5,goalDate:"2026-11-21",tdee:2300,carb:"moderado",prot:"1",fastGoal:16,why:"",plan:0,weekTarget:5},
-  hero:{name:"LEK",crest:0},weighins:[],fasts:[],ach:{},inv:[],eq:{},weekChest:{}};
+  hero:{name:"LEK",crest:0},weighins:[],fasts:[],ach:{},inv:[],eq:{},weekChest:{},
+  sugar:{start:null,scope:"liquido",base:700,runs:[],urges:{},claimed:{}}};
 const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
 function hydrate(o){
   const d=JSON.parse(JSON.stringify(DEFAULT));
   if(!isObj(o)) return d;
   return Object.assign(d,o,{settings:Object.assign(d.settings,o.settings||{}),hero:Object.assign(d.hero,o.hero||{}),
     weighins:Array.isArray(o.weighins)?o.weighins.slice():[],fasts:Array.isArray(o.fasts)?o.fasts.slice():[],
-    ach:isObj(o.ach)?Object.assign({},o.ach):{},inv:Array.isArray(o.inv)?o.inv.slice():[],eq:isObj(o.eq)?Object.assign({},o.eq):{},weekChest:isObj(o.weekChest)?Object.assign({},o.weekChest):{}});
+    ach:isObj(o.ach)?Object.assign({},o.ach):{},inv:Array.isArray(o.inv)?o.inv.slice():[],eq:isObj(o.eq)?Object.assign({},o.eq):{},weekChest:isObj(o.weekChest)?Object.assign({},o.weekChest):{},
+    sugar:hydrateSugar(d.sugar,o.sugar)});
+}
+function hydrateSugar(d,o){
+  if(!isObj(o))return d;
+  return Object.assign(d,o,{runs:Array.isArray(o.runs)?o.runs.slice():[],urges:isObj(o.urges)?Object.assign({},o.urges):{},claimed:isObj(o.claimed)?Object.assign({},o.claimed):{},
+    start:typeof o.start==="number"?o.start:null,base:o.base>0?o.base:d.base,scope:o.scope==="total"?"total":"liquido"});
 }
 function loadLocal(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){}return null;}
 let S=hydrate(loadLocal());
@@ -596,7 +663,7 @@ function ledger(){
 }
 function bonusDays(){const w=new Set(S.weighins.map(x=>x.d));const h=new Set(S.fasts.filter(f=>f.end&&hitOf(f)).map(f=>dstr(new Date(f.end))));let n=0;w.forEach(d=>{if(h.has(d))n++;});return n;}
 function totals(){
-  const lg=ledger();let xp=S.weighins.length*20+Math.min(streak(),30)*5+bonusDays()*15;lg.L.forEach(x=>xp+=x.total);
+  const lg=ledger();let xp=S.weighins.length*20+Math.min(streak(),30)*5+bonusDays()*15;lg.L.forEach(x=>xp+=x.total);xp+=sgXP();
   const lvl=1+Math.floor(Math.sqrt(xp/40)),cur=40*(lvl-1)**2,nxt=40*lvl**2;
   return {xp,lvl,pct:(xp-cur)/(nxt-cur),combo:lg.combo,lg};
 }
@@ -631,9 +698,14 @@ const ACH=[
  {id:"f10",n:"Veterano",d:"10 jejuns",g:"X",c:"#4d9be6",t:c=>c.n>=10},
  {id:"f30",n:"Lenda do Jejum",d:"30 jejuns",g:"XXX",c:"#b072ff",t:c=>c.n>=30},
  {id:"w7",n:"Balança Fiel",d:"7 dias pesando",g:"7D",c:"#e87aa0",t:c=>c.ws>=7},
- {id:"dragon",n:"Mata-Dragão",d:"Meta de gordura",g:"✝",c:"#f3d899",t:c=>c.prog>=1}];
+ {id:"dragon",n:"Mata-Dragão",d:"Meta de gordura",g:"✝",c:"#f3d899",t:c=>c.prog>=1},
+ {id:"a3",n:"Três Dias Limpos",d:"3 dias sem açúcar",g:"3d",c:"#f3a0c0",t:c=>c.sBest>=3},
+ {id:"a7",n:"Semana Sem Veneno",d:"7 dias sem açúcar",g:"7d",c:"#e0553f",t:c=>c.sBest>=7},
+ {id:"a30",n:"Mês Liberto",d:"30 dias sem açúcar",g:"30d",c:"#7bd389",t:c=>c.sBest>=30},
+ {id:"a66",n:"Hábito Forjado",d:"66 dias sem açúcar",g:"66d",c:"#ff9f1c",t:c=>c.sBest>=66},
+ {id:"aw",n:"Doce Recusado",d:"10 vontades de doce vencidas",g:"≈",c:"#a77bf0",t:c=>c.sUrg>=10}];
 function checkAch(){
-  const lg=ledger();const c={maxH:lg.done.reduce((m,f)=>Math.max(m,fastH(f)),0),maxCombo:lg.maxCombo,urges:S.fasts.reduce((s,f)=>s+(f.urges||0),0),week:weekInfo(),n:lg.done.length,ws:streak(),prog:progress()};
+  const lg=ledger();const c={maxH:lg.done.reduce((m,f)=>Math.max(m,fastH(f)),0),maxCombo:lg.maxCombo,urges:S.fasts.reduce((s,f)=>s+(f.urges||0),0),week:weekInfo(),n:lg.done.length,ws:streak(),prog:progress(),sBest:sgBest(),sUrg:sgUrges()};
   const neu=[];for(const a of ACH)if(!S.ach[a.id]&&a.t(c)){S.ach[a.id]=Date.now();neu.push(a);}
   if(neu.length)persist();return neu;
 }
@@ -667,6 +739,7 @@ function renderJourney(){
   }
   const w=(S.settings.why||"").trim();
   $("whyL").innerHTML=f&&w?`<div class="why">${esc(w)}</div>`:"";
+  renderSugarMini();
   curPhase=-9;tick();
 }
 function pills(id,labels,isOn,set){const el=$(id);if(!el)return;el.innerHTML="";labels.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;if(isOn(i))b.className="on";b.onclick=()=>set(i);el.appendChild(b);});}
@@ -751,9 +824,9 @@ function startFast(t,goal){if(activeFast())return;S.fasts.push({start:t,end:null
 
 /* ---- fome ---- */
 let urgeT=null;
-function urgeModal(){
-  const w=(S.settings.why||"").trim(),plan=PLANS[S.settings.plan||0];
-  modal(`<div class="mh">Surfe a onda</div><div class="ms">A fome sobe, faz pico e desce. Você não precisa obedecer, só atravessar.</div>
+function urgeModal(kind){
+  const sg=kind==="sugar",w=(S.settings.why||"").trim(),plan=sg?"Coca zero, água com gás ou café com adoçante":PLANS[S.settings.plan||0];
+  modal(`<div class="mh">${sg?"A vontade passa":"Surfe a onda"}</div><div class="ms">${sg?"A vontade de doce sobe, faz pico e desce em minutos. Você não precisa obedecer, só atravessar.":"A fome sobe, faz pico e desce. Você não precisa obedecer, só atravessar."}</div>
     <div class="breath"><i id="bq"></i></div><div class="tlbl" id="bTx" style="font-size:16px">INSPIRA</div><div class="ms" id="bLf" style="margin-top:4px"></div>
     ${w?`<div class="why">${esc(w)}</div>`:""}<div class="box center">Depois disso: <b style="color:var(--gold2)">${esc(plan)}</b></div>
     <button class="btn" id="bSurf" disabled>SURFANDO…</button><button class="link" id="bCl">FECHAR</button>`);
@@ -762,7 +835,9 @@ function urgeModal(){
   const step=()=>{const q=$("bq");if(!q)return;const el=Date.now()-t0,ph=Math.floor(el/4000)%4;
     if(ph!==last){last=ph;$("bTx").textContent=TX[ph];if(ph===0){q.style.width="100%";q.style.height="100%";}if(ph===2){q.style.width="40%";q.style.height="40%";}}
     if(el<dur){$("bLf").textContent=Math.ceil((dur-el)/1000)+" s";urgeT=setTimeout(step,250);return;}
-    $("bLf").textContent="Onda atravessada.";const b=$("bSurf");b.disabled=false;b.textContent="✓ SURFEI A ONDA";
+    $("bLf").textContent=sg?"Vontade atravessada.":"Onda atravessada.";const b=$("bSurf");b.disabled=false;
+    b.textContent=sg?"✓ VENCI A VONTADE":"✓ SURFEI A ONDA";
+    if(sg){b.onclick=()=>{closeModal();const d=today(),n=(S.sugar.urges[d]||0)+1;S.sugar.urges[d]=n;persist();toast(n<=3?"≈ Vontade vencida · +5 XP":"≈ Vontade vencida");const nw=checkAch();renderAll();if(nw.length)setTimeout(()=>relicModal(nw),500);};return;}
     b.onclick=()=>{const f=activeFast();closeModal();if(f){f.urges=(f.urges||0)+1;persist();toast(f.urges<=3?"≈ Onda surfada · +5 XP":"≈ Onda surfada");const n=checkAch();renderHeader();tick();if(n.length)setTimeout(()=>relicModal(n),500);}};
   };setTimeout(step,60);
 }
@@ -813,11 +888,182 @@ function chestModal(c,next){
     setTimeout(()=>{$("loot").classList.add("on");if(it.r>=2)confetti();$("cNx").onclick=next;},900);};
 }
 
+/* ================= PACTO DO AÇÚCAR ================= */
+const SG_COL=["#f3a0c0","#e0553f","#6cb4ee","#a77bf0","#7bd389","#f3d899","#ff9f1c"];
+const SGG=[
+ '<path d="M20 4h8v6l4 6v24a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V16l4-6z"/><path d="M16 24h16" fill="none" stroke-opacity=".5"/>',
+ '<path d="M24 5c8 9 12 15 12 22a12 12 0 0 1-24 0c0-5 3-9 6-12 1 4 3 6 6 6 0-6-1-11 0-16z"/>',
+ '<path d="M24 6c7 11 13 18 13 25a13 13 0 0 1-26 0c0-7 6-14 13-25z"/>',
+ '<polygon points="24,5 40,14 40,34 24,43 8,34 8,14"/><path d="M24 5v38M8 14l32 20M40 14L8 34" fill="none" stroke-opacity=".45"/>',
+ '<path d="M6 20c0-8 10-12 22-10 10 2 15 6 14 12-1 8-10 10-16 16-3 3-7 4-10 1-6-5-10-11-10-19z"/>',
+ '<path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke-opacity=".5"/>',
+ '<path d="M6 36l3-22 9 10 6-16 6 16 9-10 3 22z"/><rect x="6" y="37" width="36" height="5"/>'];
+function sugarSigil(i,lit){const c=SG_COL[i];
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#110d17" stroke="${lit?c:"rgba(217,178,106,.35)"}" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="none" stroke="${c}" stroke-opacity=".25" stroke-dasharray="2 3"/><g transform="translate(8 8)" fill="${c}" fill-opacity="${lit?.85:0}" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${SGG[i]}</g></svg>`;}
+const SSTAGES=[
+ {h:0,e:12,t:"0–12 h",n:"Último gole",foe:"Serpente do Último Gole",short:"Glicose e insulina voltam ao normal.",
+  sci:"O açúcar do último gole já foi absorvido e a insulina volta ao basal. Sem o próximo gole, a glicemia fica estável em vez de subir e despencar várias vezes ao dia.",
+  feel:"A vontade aparece nos horários de costume: o café da tarde, a Coca do almoço. É gatilho de hábito, não falta de energia."},
+ {h:12,e:72,t:"12 h – 3 dias",n:"Pico da fissura",foe:"Súcubo da Fissura",short:"Os dias mais difíceis: a vontade chega ao pico.",
+  sci:"Os primeiros dias concentram a maior parte das recaídas. Em humanos, a “abstinência de açúcar” é mais hábito e recompensa aprendida do que dependência química: o cérebro espera o doce no horário em que ele sempre vinha.",
+  feel:"Irritação, vontade forte em horários fixos, cansaço à tarde. Se cortou a cafeína junto, a dor de cabeça vem dela: versões zero e café com adoçante mantêm a cafeína."},
+ {h:72,e:168,t:"3–7 dias",n:"Água e glicogênio",foe:"Golem de Água",short:"A balança pode cair rápido, mas é água.",
+  sci:"Com bem menos carboidrato por dia, o glicogênio baixa um pouco e leva água junto (cada grama prende ~3 g). A balança pode cair alguns centos de gramas de uma vez. A gordura vem do déficit, somando dia a dia.",
+  feel:"A vontade passa a vir em ondas mais curtas. A energia da tarde fica mais estável, sem o vale que vinha depois do pico de açúcar."},
+ {h:168,e:336,t:"1–2 semanas",n:"Fissura em queda",foe:"Sombra do Hábito",short:"A vontade fica mais rara e mais fraca.",
+  sci:"Cada gatilho atravessado sem açúcar enfraquece a ligação entre o momento e o doce. A fome entre as refeições tende a ficar mais previsível.",
+  feel:"Você passa por horários que antes pediam Coca sem nem pensar nisso. O doce ainda chama, mas não manda."},
+ {h:336,e:720,t:"2–4 semanas",n:"Fígado aliviado",foe:"Lich do Fígado",short:"Frutose fora: fígado e triglicerídeos agradecem.",
+  sci:"Bebida doce é a maior fonte de frutose da dieta, e o fígado transforma o excesso em gordura. Estudos que cortam a frutose mostram gordura no fígado e triglicerídeos caindo em dias a poucas semanas.",
+  feel:"O déficit acumulado já aparece no espelho: com %K% kcal/dia a menos, são cerca de %M% de gordura por mês só com essa troca."},
+ {h:720,e:1584,t:"1–2 meses",n:"Paladar recalibrado",foe:"Bruxa do Paladar",short:"Coisas comuns começam a parecer mais doces.",
+  sci:"As células do paladar se renovam a cada uma ou duas semanas, e a preferência por doce se ajusta ao que você consome. Em estudos de redução de açúcar, as pessoas passam a achar o doce mais intenso depois de algumas semanas a poucos meses.",
+  feel:"Refri com açúcar começa a parecer enjoativo. Fruta e café sem açúcar ficam mais gostosos."},
+ {h:1584,e:Infinity,t:"66+ dias",n:"Hábito forjado",foe:"Rainha do Mel",short:"O hábito novo está formado.",
+  sci:"Num estudo clássico sobre formação de hábitos (Lally, 2009), a mediana para um comportamento novo ficar automático foi de 66 dias. Daqui pra frente, ficar sem açúcar é o normal, não o esforço.",
+  feel:"Uma escorregada eventual não desfaz o que foi construído. O que importa é o padrão."}];
+const MILES=[{d:1,r:0},{d:3,r:0},{d:7,r:1},{d:14,r:1},{d:21,r:2},{d:30,r:2},{d:66,r:3},{d:90,r:3}];
+const SG_RULES={
+ liquido:{no:["Refrigerante comum","Suco de caixinha ou adoçado","Café ou chá com açúcar","Energético comum (Red Bull, Monster)","Achocolatado, chá gelado pronto, isotônico"],
+   ok:["Refri e energético zero","Café preto ou com adoçante","Água, água com gás, chá sem açúcar","Fruta inteira (a fibra muda o jogo)","Comida normal: o pacto é só o que se bebe"]},
+ total:{no:["Tudo do pacto líquido","Doces, bolo, biscoito recheado, sorvete","Açúcar, mel e xarope adicionados","Pão doce, cereal açucarado, barrinha"],
+   ok:["Versões zero e adoçante","Fruta inteira","Leite e iogurte natural","Comida de verdade: arroz, feijão, batata, pão francês"]}};
+const SG_WHY=["Refri","Café adoçado","Energético","Suco","Doce","Outro"];
+const sgOn=()=>S.sugar.start!=null;
+function sgRuns(){const r=S.sugar.runs.map(x=>({start:x.start,end:x.end,why:x.why}));if(sgOn())r.push({start:S.sugar.start,end:null});return r;}
+const sgDays=r=>((r.end||Date.now())-r.start)/864e5;
+const sgBest=()=>sgRuns().reduce((m,r)=>Math.max(m,sgDays(r)),0);
+function sgStage(h){let k=0;SSTAGES.forEach((s,i)=>{if(h>=s.h)k=i;});return k;}
+const sgUrges=()=>Object.values(S.sugar.urges).reduce((s,n)=>s+n,0);
+function sgXP(){let x=0;sgRuns().forEach(r=>x+=Math.floor(sgDays(r))*15);Object.values(S.sugar.urges).forEach(n=>x+=Math.min(3,n)*5);return x;}
+const sgAv=ms=>{const k=S.sugar.base*ms/864e5;return {kcal:k,g:k/4,cans:k/150,fat:k/7700};};
+const num=n=>Math.round(n).toLocaleString("pt-BR");
+const gram=g=>g<1000?num(g)+" g":(g/1000).toFixed(g<10000?2:1).replace(".",",")+" kg";
+function dhms(ms){ms=Math.max(0,ms);const d=Math.floor(ms/864e5);return d+"d "+hms(ms-d*864e5);}
+function dh(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d>0?d+"d "+h+"h":hm(ms);}
+const sgFeel=st=>st.feel.replace("%K%",num(S.sugar.base)).replace("%M%",gram(S.sugar.base*30/7.7));
+const sod=()=>new Date().setHours(0,0,0,0);
+
+function renderSugarMini(){
+  const el=$("aMini");if(!el)return;
+  if(!sgOn()){el.innerHTML=`<div class="sg">${sugarSigil(0,false)}</div><div><small>PACTO DO AÇÚCAR</small><b>Corte o açúcar</b><span>Veja o que muda no corpo, fase por fase.</span></div><span class="go">›</span>`;return;}
+  const ms=Date.now()-S.sugar.start,k=sgStage(ms/36e5);
+  el.innerHTML=`<div class="sg">${sugarSigil(k,true)}</div><div><small>PACTO DO AÇÚCAR</small><b>${dh(ms)} limpo</b><span>${SSTAGES[k].n} · ${gram(sgAv(ms).g)} de açúcar evitados</span></div><span class="go">›</span>`;
+}
+let sgCur=-9;
+function renderSugar(){
+  const s=S.sugar,on=sgOn(),ms=on?Date.now()-s.start:0,k=sgStage(ms/36e5),st=SSTAGES[k];sgCur=on?k:-1;
+  $("aScope").textContent=s.scope==="total"?"todo açúcar":"açúcar líquido";
+  if(on){
+    const n=s.urges[today()]||0;
+    $("aActs").innerHTML=`<div class="row2"><button class="btn dark" id="aUrge">≈ VONTADE ${Math.min(3,n)}/3</button><button class="btn red" id="aRel">RECAÍ</button></div>
+      <details class="adj"><summary>Ajustar início</summary><span class="lbl">Último açúcar foi em</span><input type="datetime-local" id="aStartIn" value="${toLocalInput(s.start)}"></details>`;
+    $("aUrge").onclick=()=>urgeModal("sugar");$("aRel").onclick=sugarRelapse;
+    $("aStartIn").onchange=e=>{const t=Date.parse(e.target.value);if(t&&t<Date.now()){const old=s.start,cl={};Object.keys(s.claimed).forEach(key=>{const [a,b]=key.split(":");cl[(+a===old?t:a)+":"+b]=s.claimed[key];});s.claimed=cl;s.start=t;persist();renderAll();}};
+  } else {
+    $("aActs").innerHTML=`<button class="btn" id="aStart">✦ FAZER O PACTO</button>`;$("aStart").onclick=sugarOath;
+  }
+  if(on){
+    $("aNowT").textContent="AGORA NO SEU CORPO · FASE "+(k+1)+" DE 7";$("aSig").innerHTML=sugarSigil(k,true);$("aFoe").textContent=st.foe;$("aHp").style.display=st.e<Infinity?"":"none";
+    $("aLore").innerHTML=`<b>${esc(st.n.toUpperCase())} · ${st.t}</b>${st.sci}`;
+    $("aFeel").innerHTML=`<div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${sgFeel(st)}</div>`;
+  } else {
+    $("aNowT").textContent="PRIMEIRO INIMIGO";$("aSig").innerHTML=sugarSigil(0,false);$("aFoe").textContent=SSTAGES[0].foe;$("aHp").style.display="none";
+    $("aFoeP").textContent="Sete fases até o hábito forjado.";
+    $("aLore").innerHTML=`<b>COMO FUNCIONA</b>O pacto corre em dias, junto com o jejum. A cada fase o app mostra o que está mudando no seu corpo e o que você pode sentir. Cada dia limpo vale +15 XP, cada vontade vencida +5 (até 3 por dia), e os marcos de 1, 3, 7, 14, 21, 30, 66 e 90 dias abrem baús.`;
+    $("aFeel").innerHTML="";
+  }
+  $("aTrail").innerHTML=SSTAGES.map((x,i)=>{const cls=!on?"fut":i<k?"done":i===k?"cur":"fut";
+    const when=cls==="cur"?(x.e<Infinity?"AGORA · próxima em "+dh(x.e*36e5-ms):"AGORA"):x.t.toUpperCase();
+    return `<div class="stg ${cls}" style="--c:${SG_COL[i]}"><div class="dot"></div><div><small>${when}</small><h4>${esc(x.n)}</h4><p>${esc(x.short)}</p></div></div>`;}).join("");
+  const days=on?ms/864e5:0;
+  $("aMiles").innerHTML=MILES.map(m=>{const got=on&&s.claimed[s.start+":"+m.d];const c=RAR[m.r].c;
+    return `<div class="mile ${got?"got":"lock"}" style="--c:${c}">${chestSVG(m.r,"")}<b>${m.d} ${m.d===1?"dia":"dias"}</b><span style="color:${c}">${got?"✓ ABERTO":on?"faltam "+dh((m.d-days)*864e5):RAR[m.r].n}</span></div>`;}).join("");
+  const R=SG_RULES[s.scope];
+  $("aRules").innerHTML=R.no.map(t=>`<li class="no">${esc(t)}</li>`).join("")+R.ok.map(t=>`<li class="ok">${esc(t)}</li>`).join("")+
+    `<li class="ok mute" style="font-size:15px">Cafeína não é o inimigo aqui. Trocar por zero mantém a cafeína e evita dor de cabeça.</li>`;
+  pills("aScopeO",["Só líquido","Todo açúcar adicionado"],i=>(i?"total":"liquido")===s.scope,i=>{s.scope=i?"total":"liquido";persist();renderSugar();});
+  if(document.activeElement!==$("aBase"))$("aBase").value=s.base;
+  const runs=sgRuns(),totG=runs.reduce((a,r)=>a+sgAv((r.end||Date.now())-r.start).g,0);
+  $("aKpis").innerHTML=[["Recorde",dh(sgBest()*864e5)],["Tentativas",runs.length||"—"],["Vontades vencidas",sgUrges()],["Açúcar evitado",gram(totG)]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join("");
+  $("aHist").innerHTML=runs.length?runs.slice().reverse().slice(0,12).map(r=>{const d=new Date(r.start);
+    return `<li><div class="d"><b>${dh((r.end||Date.now())-r.start)}</b><small>desde ${DOW[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} ${hhmm(d)}${r.why?" · recaída: "+esc(r.why):""}</small></div><span class="tag" style="${r.end?"color:var(--mute)":""}">${r.end?"encerrado":"em curso"}</span></li>`;}).join(""):`<li class="mute">Nenhum pacto ainda.</li>`;
+  sgLive();
+}
+function sgLive(){
+  const s=S.sugar,on=sgOn(),now=Date.now(),ms=on?now-s.start:0;
+  if(curView==="jor")renderSugarMini();
+  if(curView!=="acu")return;
+  const k=sgStage(ms/36e5);if(on&&k!==sgCur){renderSugar();return;}
+  if(on){
+    const A=sgAv(ms),st=SSTAGES[k],d=new Date(s.start);
+    $("aLbl").textContent="LIVRE DO AÇÚCAR HÁ";
+    $("aTmr").innerHTML=dhms(ms).replace(/^(\d+)d/,"$1<em>d</em>");
+    $("aSub").innerHTML=`Sem açúcar desde <b>${DOW[d.getDay()]} ${hhmm(d)}</b> · <b>${num(A.kcal)}</b> kcal evitadas`;
+    setPlaqsIn("aPlaqs",[["Açúcar evitado",gram(A.g),"hot"],["Latas de refri",A.cans.toFixed(1).replace(".",",")],["Gordura ≈",gram(A.fat*1000),"","#f3d899"]]);
+    if(st.e<Infinity){$("aBar").style.width=((1-(ms/36e5-st.h)/(st.e-st.h))*100).toFixed(2)+"%";$("aFoeP").textContent="Cai em "+dh(st.e*36e5-ms)+(SSTAGES[k+1]?" · depois: "+SSTAGES[k+1].n:"");}
+    else $("aFoeP").textContent="Derrotada. Você está do outro lado.";
+  } else {
+    const wk=sgAv(7*864e5);
+    $("aLbl").textContent=s.runs.length?"PACTO ENCERRADO":"SEM PACTO";$("aTmr").innerHTML="0<em>d</em> 00:00:00";
+    $("aSub").innerHTML=`Com ~<b>${num(s.base)} kcal</b> de açúcar por dia, cortar dá isso por semana:`;
+    setPlaqsIn("aPlaqs",[["Açúcar",gram(wk.g)],["Kcal",num(wk.kcal)],["Gordura ≈",gram(wk.fat*1000),"","#f3d899"]]);
+  }
+}
+function setPlaqsIn(id,list){$(id).innerHTML=list.map(([k,v,cls,col])=>`<div class="plaq ${cls||""}"><span>${k}</span><b${col?` style="color:${col}"`:""}>${v}</b></div>`).join("");}
+function sgClaim(){
+  const s=S.sugar;if(!sgOn()||$("modal").classList.contains("on"))return;
+  const d=sgDays({start:s.start}),list=[];
+  for(const m of MILES){const key=s.start+":"+m.d;if(d>=m.d&&!s.claimed[key]){s.claimed[key]=Date.now();const it=newItem(m.r);grantItem(it);list.push({it,lucky:false,src:"Baú · "+m.d+(m.d===1?" dia":" dias")+" sem açúcar"});}}
+  if(!list.length)return;persist();const neu=checkAch();renderAll();const top=MILES.filter(m=>d>=m.d).pop();
+  modal(`<div class="mh">Marco: ${top.d} ${top.d===1?"dia":"dias"} sem açúcar</div><div class="ms">${esc(SSTAGES[sgStage(d*24)].n)} · ${gram(sgAv(d*864e5).g)} de açúcar que não entraram</div>${relicRows(neu)}
+    <button class="btn" id="mGo">ABRIR ${list.length>1?list.length+" BAÚS":"BAÚ"}</button>`);
+  $("mGo").onclick=()=>openChests(list);confetti();
+}
+function sugarOath(){
+  const s=S.sugar;let scope=s.scope,off=0;const O=[0,3,6,12,18];
+  modal(`<div class="mh">O Pacto do Açúcar</div><div class="ms">Um pacto corre em dias, não em horas. Segure o selo para firmar.</div>
+    <span class="lbl">O que entra no pacto</span><div class="opt" id="pS"></div>
+    <span class="lbl">Último açúcar foi há</span><div class="opt" id="pO"></div>
+    <span class="lbl">Açúcar que eu tomava por dia (kcal)</span><input id="pB" type="number" inputmode="numeric" value="${s.base}">
+    <div class="box" id="pBox"></div>
+    <div style="margin-top:18px"><button class="btn hold" id="pSw"><i class="fill" id="pFill"></i><span>SEGURE PARA FIRMAR</span></button></div>
+    <button class="link" id="pNo">AGORA NÃO</button>`);
+  $("pNo").onclick=closeModal;
+  const draw=()=>{
+    pills("pS",["Só líquido","Todo açúcar adicionado"],i=>(i?"total":"liquido")===scope,i=>{scope=i?"total":"liquido";draw();});
+    pills("pO",O.map(o=>o?o+"h":"agora"),i=>O[i]===off,i=>{off=O[i];draw();});
+    const b=parseInt($("pB").value)||s.base,wk=b*7,first=new Date(Date.now()+(24-off)*36e5);
+    $("pBox").innerHTML=`<div class="ln"><span>Por semana</span><b>${num(wk)} kcal</b></div><div class="ln"><span>Gordura equivalente</span><b>${gram(wk/7.7)}/sem</b></div><div class="ln"><span>Primeiro baú (1 dia)</span><b>${DOW[first.getDay()]} ${hhmm(first)}</b></div><div class="ln mute" style="font-size:15px"><span>Recaiu? O contador zera, mas recorde, XP e baús ficam.</span></div>`;
+  };draw();$("pB").oninput=draw;
+  const btn=$("pSw"),fill=$("pFill");let t0=0,raf=0,done=false;
+  const swear=()=>{if(done)return;done=true;const b=parseInt($("pB").value);if(b>=50&&b<=3000)s.base=b;s.scope=scope;s.start=Date.now()-off*36e5;persist();closeModal();renderAll();toast("✦ Pacto firmado. Nada de açúcar.");};
+  const loop=()=>{const p=(performance.now()-t0)/1100;fill.style.width=Math.min(100,p*100)+"%";if(p>=1)swear();else raf=requestAnimationFrame(loop);};
+  const cancel=()=>{cancelAnimationFrame(raf);if(!done)fill.style.width="0";};
+  btn.onpointerdown=e=>{e.preventDefault();t0=performance.now();raf=requestAnimationFrame(loop);};
+  btn.onpointerup=cancel;btn.onpointerleave=cancel;btn.onpointercancel=cancel;btn.oncontextmenu=e=>e.preventDefault();
+  btn.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();swear();}};
+}
+function sugarRelapse(){
+  const s=S.sugar;if(!sgOn())return;const ms=Date.now()-s.start,next=MILES.find(m=>m.d>ms/864e5);let why=null;
+  modal(`<div class="mh">Recaiu?</div><div class="ms">Você ficou <b style="color:var(--gold2)">${dh(ms)}</b> sem açúcar. Isso não se perde.</div>
+    <ul class="box loss"><li>O contador volta a zero</li>${next?`<li>O marco de ${next.d} ${next.d===1?"dia":"dias"} recomeça do início</li>`:""}</ul>
+    <div class="box" style="color:#d8cdb5">Ficam com você: recorde, XP de cada dia limpo, baús abertos e relíquias.</div>
+    <span class="lbl">O que foi?</span><div class="opt" id="rW"></div>
+    <div style="margin-top:16px"><button class="btn" id="rS">≈ VENCER A VONTADE (1 MIN)</button></div>
+    <div style="margin-top:12px"><button class="btn dark" id="rR">RECAÍ · RECOMEÇAR AGORA</button></div>
+    <button class="link" id="rE" style="color:var(--blood)">ENCERRAR O PACTO</button><button class="link" id="rN">VOLTAR</button>`);
+  const draw=()=>pills("rW",SG_WHY,i=>SG_WHY[i]===why,i=>{why=SG_WHY[i];draw();});draw();
+  const end=restart=>{const t=Date.now();if(t-s.start>=36e5)s.runs.push({start:s.start,end:t,why:why||undefined});s.start=restart?t:null;persist();closeModal();renderAll();toast(restart?"Contador zerado. Recorde guardado.":"Pacto encerrado.");};
+  $("rS").onclick=()=>urgeModal("sugar");$("rR").onclick=()=>end(true);$("rE").onclick=()=>confirmBox("Encerrar o pacto do açúcar?",()=>end(false));$("rN").onclick=closeModal;
+}
+
 /* ================= CAMPANHA ================= */
 function renderCampaign(){
   const t=today(),W=weekInfo(),wd=S.weighins.find(w=>w.d===t),af=activeFast();
   const fHit=S.fasts.some(f=>f.end&&hitOf(f)&&dstr(new Date(f.end))===t)||(af&&fastH(af)>=af.goal);
   const Q=[["Pesar-se pela manhã",!!wd,"+20"],["Cumprir o jejum jurado",!!fHit,"honra"],["Completar as duas",!!(wd&&fHit),"+15"]];
+  if(sgOn())Q.push(["Dia inteiro sem açúcar",S.sugar.start<=sod(),S.sugar.start<=sod()?"+15":"amanhã"]);
   $("qDay").textContent=DOW[new Date().getDay()]+" "+fmtD(t);
   $("quests").innerHTML=Q.map(([n,ok,r])=>`<div class="quest ${ok?"ok":""}"><div class="ck">${ok?"✓":""}</div><span>${n}</span><em>${r}</em></div>`).join("");
   $("wkL").textContent=W.hits+" de "+W.target;
@@ -960,7 +1206,7 @@ $("modal").onclick=e=>{if(e.target.id==="modal")closeModal();};
 /* ================= EVENTOS ================= */
 let curView="jor";
 function show(v){curView=v;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));window.scrollTo(0,0);
-  if(v==="cam")renderCampaign();if(v==="dra")renderWeight();if(v==="her")renderHero();if(v==="jor"){curPhase=-9;tick();}}
+  if(v==="acu")renderSugar();if(v==="cam")renderCampaign();if(v==="dra")renderWeight();if(v==="her")renderHero();if(v==="jor"){curPhase=-9;tick();}}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
 $("wM").onclick=()=>{const v=parseFloat($("wIn").value)||0;$("wIn").value=(v-.1).toFixed(1);};
 $("wP").onclick=()=>{const v=parseFloat($("wIn").value)||0;$("wIn").value=(v+.1).toFixed(1);};
@@ -978,13 +1224,15 @@ $("bImp").onclick=()=>{try{const o=JSON.parse($("impTxt").value);if(!o||!Array.i
 $("bReset").onclick=()=>confirmBox("Apagar todos os dados?",()=>{const h=S.hero;S=hydrate({hero:h});persist();renderAll();});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if(curView==="her")renderInstall();});
 
-function renderAll(){renderHeader();renderJourney();if(curView==="cam")renderCampaign();if(curView==="dra")renderWeight();if(curView==="her")renderHero();}
+function renderAll(){renderHeader();renderJourney();if(curView==="acu")renderSugar();if(curView==="cam")renderCampaign();if(curView==="dra")renderWeight();if(curView==="her")renderHero();}
 
 /* ================= BOOT ================= */
 buildScene();
 $("wDate").value=today();
 renderAll();
-setInterval(tick,1000);
+setInterval(()=>{tick();sgLive();sgClaim();},1000);
+$("aMini").onclick=()=>show("acu");
+$("aBase").onchange=e=>{const v=parseInt(e.target.value);if(v>=50&&v<=3000){S.sugar.base=v;persist();renderSugar();}else renderSugar();};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){curPhase=-9;renderAll();}});
 initRemote().then(()=>{const n=checkAch();if(n.length)renderAll();});
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window.self)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
