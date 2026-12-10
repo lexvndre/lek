@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        int noite = Color.parseColor("#0c0a12");
+        int noite = Color.parseColor("#0d0d0b");
         Window w = getWindow();
         w.setStatusBarColor(noite);
         w.setNavigationBarColor(noite);

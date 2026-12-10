@@ -6,13 +6,14 @@ OUT = os.path.join(ROOT, "build", "assets")
 os.makedirs(os.path.join(OUT, "fonts"), exist_ok=True)
 
 FONTS = [
-    ("Cinzel", "normal", 500, "cinzel-latin-500-normal.woff2"),
-    ("Cinzel", "normal", 700, "cinzel-latin-700-normal.woff2"),
-    ("Cinzel", "normal", 900, "cinzel-latin-900-normal.woff2"),
-    ("Alegreya Sans", "normal", 400, "alegreya-sans-latin-400-normal.woff2"),
-    ("Alegreya Sans", "normal", 500, "alegreya-sans-latin-500-normal.woff2"),
-    ("Alegreya Sans", "normal", 700, "alegreya-sans-latin-700-normal.woff2"),
-    ("Alegreya Sans", "italic", 500, "alegreya-sans-latin-500-italic.woff2"),
+    ("Fraunces", "normal", 400, "fraunces-latin-400-normal.woff2"),
+    ("Fraunces", "normal", 600, "fraunces-latin-600-normal.woff2"),
+    ("Fraunces", "italic", 400, "fraunces-latin-400-italic.woff2"),
+    ("Fraunces", "italic", 600, "fraunces-latin-600-italic.woff2"),
+    ("Inter Tight", "normal", 400, "inter-tight-latin-400-normal.woff2"),
+    ("Inter Tight", "normal", 500, "inter-tight-latin-500-normal.woff2"),
+    ("Inter Tight", "normal", 600, "inter-tight-latin-600-normal.woff2"),
+    ("Inter Tight", "normal", 700, "inter-tight-latin-700-normal.woff2"),
 ]
 css = "".join(
     f'@font-face{{font-family:"{f}";font-style:{st};font-weight:{wt};font-display:swap;src:url(fonts/{fn}) format("woff2")}}'
