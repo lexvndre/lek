@@ -1,21 +1,21 @@
 ++ dirname android/build.sh
 + cd android/..
 + SDK=/usr/local/lib/android/sdk
-++ sort -V
 ++ ls /usr/local/lib/android/sdk/build-tools
+++ sort -V
 ++ tail -1
 + BT=/usr/local/lib/android/sdk/build-tools/37.0.0
 ++ sort -V
 ++ tail -1
 ++ ls -d /usr/local/lib/android/sdk/platforms/android-34 /usr/local/lib/android/sdk/platforms/android-35 /usr/local/lib/android/sdk/platforms/android-36
 + JAR=/usr/local/lib/android/sdk/platforms/android-36/android.jar
-+ VC=2
++ VC=3
 + rm -rf build
 + mkdir -p build/obj build/dex
 + python3 android/prep.py
-assets prontos: 95850 bytes
+assets prontos: 120060 bytes
 + /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 compile --dir android/res -o build/res.zip
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o build/base.apk -I /usr/local/lib/android/sdk/platforms/android-36/android.jar --manifest android/AndroidManifest.xml -A build/assets --min-sdk-version 24 --target-sdk-version 34 --version-code 2 --version-name 3.2 build/res.zip
++ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o build/base.apk -I /usr/local/lib/android/sdk/platforms/android-36/android.jar --manifest android/AndroidManifest.xml -A build/assets --min-sdk-version 24 --target-sdk-version 34 --version-code 3 --version-name 3.3 build/res.zip
 ++ find android/src -name '*.java'
 + javac -source 1.8 -target 1.8 -bootclasspath /usr/local/lib/android/sdk/platforms/android-36/android.jar -d build/obj android/src/br/lek/jornada/MainActivity.java
 Note: android/src/br/lek/jornada/MainActivity.java uses or overrides a deprecated API.
@@ -31,9 +31,9 @@ Note: Recompile with -Xlint:deprecation for details.
 + cp build/aligned.apk android/out/jornada-unsigned.apk
 + cp /usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar android/out/apksigner.jar
 + ls -la android/out/
-total 1412
-drwxr-xr-x 2 runner runner    4096 Dec  5 18:46 .
-drwxr-xr-x 6 runner runner    4096 Dec  5 18:46 ..
--rwxr-xr-x 1 runner runner 1181416 Dec  5 18:46 apksigner.jar
--rw-r--r-- 1 runner runner  249886 Dec  5 18:46 jornada-unsigned.apk
+total 1416
+drwxr-xr-x 2 runner runner    4096 Dec 10 09:27 .
+drwxr-xr-x 6 runner runner    4096 Dec 10 09:27 ..
+-rwxr-xr-x 1 runner runner 1181416 Dec 10 09:27 apksigner.jar
+-rw-r--r-- 1 runner runner  257986 Dec 10 09:27 jornada-unsigned.apk
 exit=0
