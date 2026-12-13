@@ -12,17 +12,17 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Jornada do Guerreiro</title>
-<meta name="claude:search" content="Um app pessoal para duas metas ao mesmo tempo: jejum e zero açúcar. Mostra ao vivo a fase de cada uma, o que está acontecendo no corpo e o que vem a seguir, e conta uma corrente de dias em que as duas foram cumpridas. Tem calendário de progresso e análise do peso. Visual editorial escuro, como um painel de revista.">
+<meta name="claude:search" content="Um app pessoal para três metas ao mesmo tempo: jejum, zero açúcar e zero café. Mostra ao vivo a fase de cada uma, o que está acontecendo no corpo e o que vem a seguir, e conta uma corrente de dias em que todas foram cumpridas. Tem calendário de progresso e análise do peso. Visual editorial escuro, como um painel de revista.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: editorial e direto, como um caderno de treino bem diagramado; sem fantasia, só o corpo e o placar
-   IDEA: um painel de bordo de duas metas — jejum e zero açúcar — com a fase de cada uma lida como manchete
+   IDEA: um painel de bordo de três metas — jejum, zero açúcar e zero café — com a fase de cada uma lida como manchete
    PICTURE: dois relógios grandes com régua de fases e a corrente do desafio duplo no topo
    COLOUR/TYPE: preto quente, papel, âmbar para o jejum, ciano para o açúcar, ouro para os dois; Fraunces + Inter Tight
    LAYOUT: Hoje (corrente + dois cartões), Fases, Progresso, Peso */
-:root{color-scheme:dark;--bg:#0d0d0b;--s1:#161613;--s2:#1d1c18;--line:#2c2a24;--line2:#3b3830;--ink:#efe9dc;--mute:#9b9485;--dim:#6b665b;--fast:#f2a93b;--sug:#5fd0e0;--both:#f4d58d;--bad:#e3634b;--ok:#8fcf7a;--disp:"Fraunces",Georgia,serif;--ui:"Inter Tight",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0d0d0b;--s1:#161613;--s2:#1d1c18;--line:#2c2a24;--line2:#3b3830;--ink:#efe9dc;--mute:#9b9485;--dim:#6b665b;--fast:#f2a93b;--sug:#5fd0e0;--both:#f4d58d;--caf:#c9926a;--bad:#e3634b;--ok:#8fcf7a;--disp:"Fraunces",Georgia,serif;--ui:"Inter Tight",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{font:16px/1.5 var(--ui);color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(80px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
@@ -52,18 +52,20 @@ h1 em{font-style:italic;color:var(--both)}
 .td{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .td i{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font:700 14px var(--ui);font-style:normal;color:var(--bg)}
 .td.ok i{background:var(--c)}
+.todo.n3{grid-template-columns:1fr;gap:6px}.todo.n3 .td{padding:8px 12px}.todo.n3 .td>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex:1}.todo.n3 .td span{text-align:right}
 .td b{display:block;font-size:14px;font-weight:600}.td span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
 .dd{text-align:center;font:600 11px var(--ui);color:var(--dim)}
 .dd i{display:block;aspect-ratio:1;max-width:34px;margin:0 auto 4px;border-radius:50%;border:1px dashed var(--line2)}
 .dd.s1 i{border:0;background:conic-gradient(var(--fast) 0 50%,#26241e 0)}.dd.s2 i{border:0;background:conic-gradient(#26241e 0 50%,var(--sug) 0)}
+.dd.part i{border:0}
 .dd.s3 i{border:0;background:var(--both);box-shadow:0 0 12px rgba(244,213,141,.45)}
 .dd.now i{outline:2px solid var(--ink);outline-offset:2px}
 .risk{margin-top:14px;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
 .risk b{color:var(--ink)}.risk .hot{color:var(--bad);font-weight:600}
 .goal{position:relative;margin:0 0 18px;padding:18px 16px 16px;border-radius:18px;background:var(--s1);border:1px solid var(--line);overflow:hidden}
 .goal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
-.fastC{--c:var(--fast)}.sugC{--c:var(--sug)}
+.fastC{--c:var(--fast)}.sugC{--c:var(--sug)}.cafC{--c:var(--caf)}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .gk{font:700 13px var(--ui);letter-spacing:.06em;color:var(--c)}
 .chip{font:600 12px var(--ui);color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:4px 10px;white-space:nowrap}
@@ -121,13 +123,22 @@ h1 em{font-style:italic;color:var(--both)}
       <div class="rec" id="sRec"></div>
       <div class="acts" id="sActs"></div>
     </article>
+    <article class="goal cafC" id="cCaf">
+      <div class="gh"><span class="gk">ZERO CAFÉ</span><span class="chip" id="cChip"></span></div>
+      <div class="big" id="cT">0<small>d</small> 00:00:00</div><div class="gs" id="cS"></div>
+      <div class="rule" id="cRule"></div>
+      <div class="ph" id="cPh"></div>
+      <div class="cnt" id="cCnt"></div>
+      <div class="rec" id="cRec"></div>
+      <div class="acts" id="cActs"></div>
+    </article>
   </div>
 </section>
 
 <!-- ================= FASES ================= -->
 <section class="view" id="v-fases">
 <style>
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--s1);border:1px solid var(--line);margin:22px 0 18px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--s1);border:1px solid var(--line);margin:22px 0 18px}
 .seg button{min-height:42px;border-radius:9px;font-weight:600;color:var(--mute)}
 .seg button.on{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
 .tl{list-style:none}
@@ -147,7 +158,7 @@ h1 em{font-style:italic;color:var(--both)}
 </style>
   <div class="wrap">
     <div class="mast"><div><div class="date">MAPA DAS FASES</div><h1 id="phHead">O que acontece, e quando</h1></div></div>
-    <div class="seg" id="phSeg"><button data-k="fast" class="on">Jejum</button><button data-k="sug">Zero açúcar</button></div>
+    <div class="seg" id="phSeg"><button data-k="fast" class="on">Jejum</button><button data-k="sugar">Açúcar</button><button data-k="coffee">Café</button></div>
     <ol class="tl" id="phList"></ol>
     <p class="note" id="phNote"></p>
   </div>
@@ -161,7 +172,7 @@ h1 em{font-style:italic;color:var(--both)}
 .bh h2{font:italic 600 21px var(--disp)}.bh span{font-size:13px;color:var(--mute);white-space:nowrap}
 .heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
 .heat i{aspect-ratio:1;border-radius:3px;background:#211f1a}
-.heat .s1{background:var(--fast);opacity:.75}.heat .s2{background:var(--sug);opacity:.75}.heat .s3{background:var(--both)}
+.heat .p{background:#4a4436}.heat .s3{background:var(--both)}
 .heat .now{outline:2px solid var(--ink);outline-offset:-1px}.heat .fut{visibility:hidden}
 .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
@@ -184,18 +195,17 @@ h1 em{font-style:italic;color:var(--both)}
   <div class="wrap">
     <div class="mast"><div><div class="date">PROGRESSO</div><h1 id="pHead">A corrente</h1><p class="lede" id="pSub"></p></div></div>
     <div class="blk"><div class="bh"><h2>Últimas 10 semanas</h2><span id="heatN"></span></div><div class="heat" id="heat"></div>
-      <div class="leg"><span><i style="background:var(--both)"></i>as duas</span><span><i style="background:var(--fast)"></i>só jejum</span><span><i style="background:var(--sug)"></i>só sem açúcar</span><span><i style="background:#211f1a"></i>nenhuma</span></div></div>
+      <div class="leg"><span><i style="background:var(--both)"></i>todas as metas</span><span><i style="background:#4a4436"></i>parte</span><span><i style="background:#211f1a"></i>nenhuma</span></div></div>
     <div class="blk"><div class="bh"><h2>Placar</h2></div><div class="kp" id="kp"></div></div>
     <div class="blk"><div class="bh"><h2>Marcos</h2><span id="msN"></span></div><div id="ms"></div></div>
     <div class="blk"><div class="bh"><h2>Jejuns</h2></div><ul class="hist" id="hF"></ul></div>
     <div class="blk"><div class="bh"><h2>Períodos sem açúcar</h2></div><ul class="hist" id="hS"></ul></div>
+    <div class="blk"><div class="bh"><h2>Períodos sem café</h2></div><ul class="hist" id="hC"></ul></div>
     <div class="blk"><div class="bh"><h2>Ajustes</h2></div>
       <span class="lbl" style="margin-top:0">Meta de jejum</span><div class="opt" id="sGoalH" style="--c:var(--fast)"></div>
       <span class="lbl">Meu porquê (aparece na hora da fome e da vontade)</span><textarea id="sWhy" rows="2" maxlength="120" placeholder="Ex: chegar seco na corrida de março"></textarea>
       <span class="lbl">Quando a fome bater, eu vou</span><div class="opt" id="sPlan" style="--c:var(--fast)"></div>
-      <span class="lbl">O que entra no zero açúcar</span><div class="opt" id="sScope" style="--c:var(--sug)"></div>
-      <span class="lbl">Açúcar que eu tomava por dia (kcal)</span><input id="sBase" type="number" inputmode="numeric">
-      <p class="note">Lata de refri ≈ 150 kcal · copo de 200 ml de refri ≈ 85 · café de copo com 2 colheres de açúcar ≈ 45.</p></div>
+      <div id="abSet"></div></div>
     <div class="blk"><div class="bh"><h2>Instalar no celular</h2></div><div id="inst" style="font-size:15px;color:#d9d2c3"></div></div>
     <div class="blk"><div class="bh"><h2>Backup</h2></div>
       <p class="mute" style="font-size:15px;margin-bottom:12px">Copie um backup de vez em quando. Ele também leva seus dados para o app instalado.</p>
@@ -302,15 +312,16 @@ nav button.on{color:var(--ink)}
 {
 /* ================= ESTADO ================= */
 const KEY="jornada-guerreiro-v1";
-const DEFAULT={v:4,updatedAt:0,
+const DEFAULT={v:5,updatedAt:0,
   settings:{goalFat:2.5,goalDate:"2026-11-21",tdee:2300,carb:"moderado",prot:"1",fastGoal:16,why:"",plan:0,weekTarget:5},
   hero:{name:"LEK",crest:0},weighins:[],fasts:[],ach:{},inv:[],eq:{},weekChest:{},
-  sugar:{start:null,scope:"liquido",base:700,runs:[],urges:{},claimed:{}},seen:{}};
+  sugar:{start:null,scope:"liquido",base:700,runs:[],urges:{},claimed:{}},
+  coffee:{start:null,scope:"cafe",base:4,runs:[],urges:{},claimed:{}},seen:{}};
 const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
-function hydrateSugar(d,o){
+function hydrateAb(d,o,valid){
   if(!isObj(o))return d;
   return Object.assign(d,o,{runs:Array.isArray(o.runs)?o.runs.slice():[],urges:isObj(o.urges)?Object.assign({},o.urges):{},claimed:isObj(o.claimed)?Object.assign({},o.claimed):{},
-    start:typeof o.start==="number"?o.start:null,base:o.base>0?o.base:d.base,scope:o.scope==="total"?"total":"liquido"});
+    start:typeof o.start==="number"?o.start:null,base:o.base>0?o.base:d.base,scope:valid.includes(o.scope)?o.scope:d.scope});
 }
 function hydrate(o){
   const d=JSON.parse(JSON.stringify(DEFAULT));
@@ -318,7 +329,7 @@ function hydrate(o){
   return Object.assign(d,o,{settings:Object.assign(d.settings,o.settings||{}),hero:Object.assign(d.hero,o.hero||{}),
     weighins:Array.isArray(o.weighins)?o.weighins.slice():[],fasts:Array.isArray(o.fasts)?o.fasts.slice():[],
     ach:isObj(o.ach)?Object.assign({},o.ach):{},inv:Array.isArray(o.inv)?o.inv.slice():[],eq:isObj(o.eq)?Object.assign({},o.eq):{},weekChest:isObj(o.weekChest)?Object.assign({},o.weekChest):{},
-    sugar:hydrateSugar(d.sugar,o.sugar),seen:isObj(o.seen)?Object.assign({},o.seen):{}});
+    sugar:hydrateAb(d.sugar,o.sugar,["liquido","total"]),coffee:hydrateAb(d.coffee,o.coffee,["cafe","total"]),seen:isObj(o.seen)?Object.assign({},o.seen):{}});
 }
 function loadLocal(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){}return null;}
 let S=hydrate(loadLocal());
@@ -371,13 +382,13 @@ const num=n=>Math.round(n).toLocaleString("pt-BR");
 const gram=g=>g<1000?num(g)+" g":(g/1000).toFixed(g<10000?2:1).replace(".",",")+" kg";
 const plural=(n,a,b)=>n===1?a:b;
 function pills(id,labels,isOn,set){const el=$(id);if(!el)return;el.innerHTML="";labels.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;if(isOn(i))b.className="on";b.onclick=()=>set(i);el.appendChild(b);});}
-function confetti(){const cols=["#f4d58d","#f2a93b","#5fd0e0","#efe9dc","#8fcf7a"];for(let i=0;i<36;i++){const d=document.createElement("div");d.className="conf";d.style.left=(Math.random()*100)+"vw";d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.7)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}}
+function confetti(){const cols=["#f4d58d","#f2a93b","#5fd0e0","#efe9dc","#c9926a"];for(let i=0;i<36;i++){const d=document.createElement("div");d.className="conf";d.style.left=(Math.random()*100)+"vw";d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.7)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}}
 
 /* ================= CONTEÚDO ================= */
 const FP=[
  {h:0,e:4,n:"Digestão",sci:"O corpo está absorvendo a última refeição. Glicose e insulina estão altas e a energia que sobra vai para estoque.",feel:"Saciedade. Se a refeição foi grande, um pouco de sono."},
  {h:4,e:8,n:"Insulina em queda",sci:"Fase pós-absortiva: a insulina cai e o fígado começa a liberar glicogênio para segurar a glicemia.",feel:"As primeiras ondas de fome, quase sempre no horário em que você costuma comer. Elas sobem, fazem pico e passam."},
- {h:8,e:12,n:"Glicogênio em uso",sci:"O glicogênio do fígado vai sendo gasto e a queima de gordura começa a subir.",feel:"Fome em ondas. Água com uma pitada de sal e café preto ajudam a atravessar."},
+ {h:8,e:12,n:"Glicogênio em uso",sci:"O glicogênio do fígado vai sendo gasto e a queima de gordura começa a subir.",feel:"Fome em ondas. Água com uma pitada de sal e chá sem açúcar ajudam a atravessar."},
  {h:12,e:16,n:"Virada para gordura",sci:"A gordura vira o combustível principal e os corpos cetônicos começam a aparecer no sangue.",feel:"Para muita gente a fome diminui aqui. Cabeça mais limpa, às vezes um pouco de frio."},
  {h:16,e:20,n:"Cetose leve",sci:"Lipólise acelerada e cetonas subindo. O corpo está bem adaptado a usar gordura.",feel:"Energia estável. Beba água e reponha sal. Tontura forte é sinal para comer."},
  {h:20,e:24,n:"Cetose mais profunda",sci:"Cetonas mais altas. A autofagia é estudada nessa faixa, mas a evidência em humanos ainda é limitada.",feel:"Fome geralmente baixa, mas o treino rende menos. Planeje quebrar com proteína."}];
@@ -396,9 +407,25 @@ const SP=[
   feel:"Refri com açúcar começa a parecer enjoativo. Fruta e café sem açúcar ficam mais gostosos."},
  {h:1584,e:Infinity,t:"66+ dias",n:"Hábito formado",sci:"Num estudo clássico sobre formação de hábitos (Lally, 2009), a mediana para um comportamento novo ficar automático foi de 66 dias. Daqui pra frente, ficar sem açúcar é o normal, não o esforço.",
   feel:"Uma escorregada eventual não desfaz o que foi construído. O que importa é o padrão."}];
-const PLANS=["Beber água com sal","Café preto ou chá","Caminhar 10 min","Respirar 1 min","Escovar os dentes"];
-const SCOPES={liquido:"Só bebidas",total:"Todo açúcar adicionado"};
-const FAST_M=[12,16,20,24],SUG_M=[1,3,7,14,21,30,66,90],CHAIN_M=[3,7,14,30,60,100];
+const PLANS=["Beber água com sal","Chá de ervas ou água com gás","Caminhar 10 min","Respirar 1 min","Escovar os dentes"];
+const CP=[
+ {h:0,e:12,t:"0–12 h",n:"Última xícara",sci:"A cafeína ainda está circulando. A meia-vida dela fica em torno de 5 horas: metade da última dose sai a cada 5 horas. O corpo ainda não sentiu a falta.",
+  feel:"A vontade aparece nos horários de costume, mais por ritual do que por necessidade: o copo depois do almoço, a pausa no meio da tarde."},
+ {h:12,e:24,t:"12–24 h",n:"Começa a abstinência",sci:"Com o uso diário, o cérebro criou mais receptores de adenosina, a molécula que dá sono. Sem cafeína ocupando esses receptores, o sinal de cansaço chega com força.",
+  feel:"Cabeça pesada, sono fora de hora, a primeira dor de cabeça. É o sinal de que a abstinência começou, e ela tem prazo para acabar."},
+ {h:24,e:72,t:"1–3 dias",n:"Pico da abstinência",sci:"Os sintomas costumam chegar ao pico entre 20 e 51 horas depois da última dose (Juliano e Griffiths, 2004). A dor de cabeça parece ligada ao aumento do fluxo de sangue no cérebro, que a cafeína mantinha mais baixo.",
+  feel:"Dor de cabeça, cansaço, irritação, dificuldade de concentrar. Ajudam: água, dormir mais cedo e uma caminhada curta. Um analgésico comum que você já usa sem problema alivia a dor de cabeça."},
+ {h:72,e:216,t:"3–9 dias",n:"Saindo da névoa",sci:"Os sintomas caem dia a dia e costumam sumir entre 2 e 9 dias. Os receptores de adenosina começam a voltar ao número normal.",
+  feel:"A dor de cabeça vai embora e a energia fica mais estável ao longo do dia, sem o pico e a queda que vinham depois de cada copo."},
+ {h:216,e:336,t:"9–14 dias",n:"Sono mais profundo",sci:"A cafeína reduz o sono profundo mesmo quando você consegue dormir. Sem ela, o sono profundo volta a ocupar mais da noite, e a sensibilidade dos receptores se normaliza em uma a duas semanas.",
+  feel:"Você pega no sono mais rápido e acorda menos cansado. A sonolência da tarde diminui."},
+ {h:336,e:720,t:"2–4 semanas",n:"Energia própria",sci:"A tolerância zerou. A energia da manhã agora vem do sono e da luz, não do copo. Se um dia você tomar café de novo, uma dose pequena vai fazer efeito forte.",
+  feel:"Acordar sem precisar de café para funcionar. Menos ansiedade e coração acelerado, para quem tomava muito."},
+ {h:720,e:1584,t:"1–2 meses",n:"Ritual substituído",sci:"O hábito não é só a cafeína: é a pausa, o copo na mão, a conversa. Quem troca o ritual por outro (chá de ervas, água com gás, a mesma pausa sem o café) mantém a mudança com mais facilidade.",
+  feel:"Os horários que pediam café viram só pausas. A vontade é rara."},
+ {h:1584,e:Infinity,t:"66+ dias",n:"Hábito formado",sci:"Na mediana do estudo de Lally (2009), 66 dias é o tempo para um comportamento novo ficar automático. Ficar sem café passou a ser o normal.",
+  feel:"Um café eventual não desfaz o que foi construído, mas lembre que a tolerância está baixa: o efeito vai ser forte."}];
+const FAST_M=[12,16,20,24],SUG_M=[1,3,7,14,21,30,66,90],CAF_M=[1,3,7,14,30,66],CHAIN_M=[3,7,14,30,60,100];
 
 /* ================= JEJUM ================= */
 const activeFast=()=>S.fasts.find(f=>!f.end);
@@ -409,52 +436,81 @@ const lastDone=()=>S.fasts.filter(x=>x.end).sort((a,b)=>b.end-a.end)[0];
 function fPhase(h){let k=0;FP.forEach((p,i)=>{if(h>=p.h)k=i;});return k;}
 const bestFast=()=>doneFasts().reduce((m,f)=>Math.max(m,fastH(f)),0);
 
-/* ================= AÇÚCAR ================= */
-const sgOn=()=>S.sugar.start!=null;
-function sgRuns(){const r=S.sugar.runs.map(x=>({start:x.start,end:x.end,why:x.why}));if(sgOn())r.push({start:S.sugar.start,end:null});return r;}
-const sgDays=r=>((r.end||Date.now())-r.start)/864e5;
-const sgBest=()=>sgRuns().reduce((m,r)=>Math.max(m,sgDays(r)),0);
-function sPhase(h){let k=0;SP.forEach((s,i)=>{if(h>=s.h)k=i;});return k;}
-const sgUrges=()=>Object.values(S.sugar.urges).reduce((s,n)=>s+n,0);
-const sgAv=ms=>{const k=S.sugar.base*ms/864e5;return {kcal:k,g:k/4,cans:k/150,fat:k/7700};};
-const sgFeel=st=>st.feel.replace("%K%",num(S.sugar.base)).replace("%M%",gram(S.sugar.base*30/7.7));
+/* ================= AÇÚCAR E CAFÉ ================= */
+const mgFmt=mg=>mg<1000?num(mg)+" mg":(mg/1000).toFixed(mg<10000?2:1).replace(".",",")+" g";
+const MG=80;
+const AB={
+ sugar:{p:"s",c:"--sug",name:"Zero açúcar",what:"açúcar",ph:SP,miles:SUG_M,scopes:{liquido:"Só bebidas",total:"Todo açúcar adicionado"},
+  baseLbl:"Açúcar que eu tomava por dia (kcal)",baseMin:50,baseMax:3000,baseNote:"Lata de refri ≈ 150 kcal · copo de 200 ml de refri ≈ 85 · café de copo com 2 colheres de açúcar ≈ 45.",
+  intro:"Sete fases até o hábito formado, em 66 dias. Os três primeiros dias são os mais difíceis; depois a vontade cai.",
+  why:["Refri","Café adoçado","Energético","Suco","Doce","Outro"],
+  urgeMsg:"A vontade de doce sobe, faz pico e desce em minutos.",
+  plan:()=>abOn("coffee")?(S.coffee.scope==="total"?"Água com gás ou chá de ervas":"Coca zero, água com gás ou chá de ervas"):"Coca zero, água com gás ou café com adoçante",
+  cnt(ms){const k=S.sugar.base*ms/864e5;return [["Açúcar evitado",gram(k/4)],["Latas de refri",(k/150).toFixed(1).replace(".",",")],["Gordura ≈",gram(k/7.7)]];},
+  week(){const k=S.sugar.base*7;return {lead:`Com ~<b>${num(S.sugar.base)} kcal</b> de açúcar por dia, cortar dá isso por semana:`,c:[["Açúcar",gram(k/4)],["Kcal",num(k)],["Gordura ≈",gram(k/7.7)]]};},
+  total(ms){return gram(S.sugar.base*ms/864e5/4);},
+  feel(st,i){let f=st.feel.replace("%K%",num(S.sugar.base)).replace("%M%",gram(S.sugar.base*30/7.7));if(i===1&&abOn("coffee"))f=f.replace(/Se cortou a cafeína junto.*$/,"Como você também está parando o café, parte da dor de cabeça e do cansaço destes dias vem da cafeína.");return f;},
+  modalSub:"Este contador corre em dias. Os três primeiros são os mais difíceis.",
+  modalBox(b,scope){const wk=b*7;return `<div class="ln"><span>Por semana</span><b>${num(wk)} kcal</b></div><div class="ln"><span>Gordura equivalente</span><b>${gram(wk/7.7)}/sem</b></div><div class="ln"><span>${scope==="liquido"?"Pode":"Também pode"}</span><b>${scope==="liquido"?"zero e adoçante":"fruta inteira"}</b></div>`;}},
+ coffee:{p:"c",c:"--caf",name:"Zero café",what:"café",ph:CP,miles:CAF_M,scopes:{cafe:"Só café",total:"Toda cafeína"},
+  baseLbl:"Cafés que eu tomava por dia (copos)",baseMin:1,baseMax:20,baseNote:"Copo de 200 ml de café coado ≈ 80 mg de cafeína · lata de energético ≈ 80 mg · Coca de 350 ml ≈ 35 mg.",
+  intro:"A abstinência tem prazo: começa em 12–24 h, faz pico em 1–3 dias e some entre 2 e 9 dias. Depois vêm o sono mais profundo e a energia própria.",
+  why:["Café","Energético","Coca","Chá preto ou mate","Outro"],
+  urgeMsg:"A vontade de café é mais ritual do que necessidade: sobe no horário de costume e passa.",
+  plan:()=>"Água gelada, chá de ervas ou 5 minutos andando",
+  cnt(ms){const c=S.coffee.base*ms/864e5,bl=MG*Math.pow(.5,ms/36e5/5);return [["Cafés evitados",c.toFixed(1).replace(".",",")],["Cafeína evitada",mgFmt(c*MG)],["No sangue ≈",bl>=1?num(bl)+" mg":"0 mg"]];},
+  week(){const c=S.coffee.base*7;return {lead:`Com ~<b>${S.coffee.base} ${plural(S.coffee.base,"copo","copos")}</b> de café por dia, parar dá isso por semana:`,c:[["Cafés",num(c)],["Cafeína",mgFmt(c*MG)],["Abstinência","2–9 dias"]]};},
+  total(ms){return mgFmt(S.coffee.base*ms/864e5*MG);},
+  feel(st){return st.feel;},
+  modalSub:"Parar de vez dá de 2 a 9 dias de sintomas. Se preferir sofrer menos, tire um copo a cada 2 ou 3 dias antes de zerar.",
+  modalBox(b,scope){return `<div class="ln"><span>Cafeína por dia hoje</span><b>~${num(b*MG)} mg</b></div><div class="ln"><span>Pico da abstinência</span><b>dia 1 a 3</b></div><div class="ln"><span>${scope==="cafe"?"Pode":"Fica de fora"}</span><b>${scope==="cafe"?"descafeinado, chá de ervas":"Coca, energético, mate"}</b></div>`;}}};
+const ABK=["sugar","coffee"],BIT={fast:1,sugar:2,coffee:4};
+const abOn=k=>S[k].start!=null;
+function abRuns(k){const s=S[k],r=s.runs.map(x=>({start:x.start,end:x.end,why:x.why}));if(abOn(k))r.push({start:s.start,end:null});return r;}
+const abDays=r=>((r.end||Date.now())-r.start)/864e5;
+const abBest=k=>abRuns(k).reduce((m,r)=>Math.max(m,abDays(r)),0);
+function abPhase(k,h){let i=0;AB[k].ph.forEach((s,j)=>{if(h>=s.h)i=j;});return i;}
+const abUrges=k=>Object.values(S[k].urges).reduce((s,n)=>s+n,0);
+function abFirst(k){const r=abRuns(k);return r.length?dstr(new Date(Math.min(...r.map(x=>x.start)))):null;}
 
-/* ================= DESAFIO DUPLO ================= */
+/* ================= CORRENTE ================= */
 function fastDays(){return new Set(S.fasts.filter(f=>hitOf(f)).map(f=>dstr(new Date(f.end||Date.now()))));}
-function relapseDays(){return new Set(S.sugar.runs.filter(r=>r.end).map(r=>dstr(new Date(r.end))));}
-function sugarClean(ds,rel){if(rel.has(ds))return false;return sgRuns().some(r=>dstr(new Date(r.start))<=ds&&(r.end==null||dstr(new Date(r.end))>ds));}
-function dayState(ds,F,R){return (F.has(ds)?1:0)+(sugarClean(ds,R)?2:0);}
+function abClean(k,ds,rel){if(rel.has(ds))return false;return abRuns(k).some(r=>dstr(new Date(r.start))<=ds&&(r.end==null||dstr(new Date(r.end))>ds));}
+function dayCtx(){const R={},first={};ABK.forEach(k=>{R[k]=new Set(S[k].runs.filter(r=>r.end).map(r=>dstr(new Date(r.end))));first[k]=abFirst(k);});return {F:fastDays(),R,first};}
+function dayInfo(ds,X){let st=X.F.has(ds)?1:0,need=3;ABK.forEach(k=>{if(abClean(k,ds,X.R[k]))st|=BIT[k];});if(X.first.coffee&&ds>=X.first.coffee)need|=4;return {st,need,ok:(st&need)===need};}
 function chainInfo(){
-  const F=fastDays(),R=relapseDays(),t=today();
-  const todayS=dayState(t,F,R);let n=0,d=todayS===3?t:addDays(t,-1);
-  while(dayState(d,F,R)===3){n++;d=addDays(d,-1);}
-  const starts=[...F].concat(sgRuns().map(r=>dstr(new Date(r.start)))).sort();
-  let best=n,run=0;if(starts.length){for(let x=starts[0];x<=t;x=addDays(x,1)){run=dayState(x,F,R)===3?run+1:0;best=Math.max(best,run);}}
-  return {n,best,todayS,todayDone:todayS===3,F,R};
+  const X=dayCtx(),t=today(),T=dayInfo(t,X);let n=0,d=T.ok?t:addDays(t,-1);
+  while(dayInfo(d,X).ok){n++;d=addDays(d,-1);}
+  const starts=[...X.F].concat(...ABK.map(k=>abRuns(k).map(r=>dstr(new Date(r.start))))).sort();
+  let best=n,run=0;if(starts.length){for(let x=starts[0];x<=t;x=addDays(x,1)){run=dayInfo(x,X).ok?run+1:0;best=Math.max(best,run);}}
+  return {n,best,T,todayDone:T.ok,X};
 }
+const needN=need=>[1,2,4].filter(b=>need&b).length;
+const metas=need=>needN(need)===3?"as três metas":"as duas metas";
 
 /* ================= HOJE ================= */
+function dotStyle(I){const cols=[["--fast",1],["--sug",2],["--caf",4]].filter(x=>I.need&x[1]),n=cols.length;
+  return "background:conic-gradient("+cols.map(([c,b],i)=>`${I.st&b?`var(${c})`:"#26241e"} ${(i*100/n).toFixed(2)}% ${((i+1)*100/n).toFixed(2)}%`).join(",")+")";}
 function renderMast(){
-  const C=chainInfo(),now=new Date();
+  const C=chainInfo(),now=new Date(),T=C.T,M=metas(T.need);
   $("mDate").textContent=DOWL[now.getDay()].toUpperCase()+", "+pad(now.getDate())+"/"+pad(now.getMonth()+1);
   const nxt=CHAIN_M.find(m=>m>C.n);
   if(C.n>0){$("mHead").innerHTML=`Dia <em>${C.n}</em> da corrente`;
-    $("mSub").innerHTML=C.todayDone?`Hoje já conta. ${nxt?`Faltam <b>${nxt-C.n} ${plural(nxt-C.n,"dia","dias")}</b> para ${nxt}.`:"Você passou de todos os marcos."}`:`A corrente depende de hoje: cumpra as duas metas até a meia-noite.`;}
-  else if(sgOn()||activeFast()){$("mHead").innerHTML=`Hoje começa a <em>corrente</em>`;$("mSub").innerHTML=`Um dia conta quando você cumpre <b>as duas metas</b>: o jejum até a meta e nada de açúcar.`;}
-  else{$("mHead").innerHTML=`Duas metas, <em>um placar</em>`;$("mSub").innerHTML=`Jejum e zero açúcar ao mesmo tempo. Cada dia com as duas vira um elo da corrente.`;}
-  const f=activeFast(),fOk=C.todayS&1,sOk=C.todayS&2;
-  const fTxt=fOk?"meta cumprida":f?"faltam "+hm(f.goal*36e5-(Date.now()-f.start)):"não começou";
-  const sTxt=!sgOn()?"não começou":sOk?"limpo até agora":"recaída hoje";
-  let w="";const t=today();for(let i=6;i>=0;i--){const ds=addDays(t,-i);const st=dayState(ds,C.F,C.R);w+=`<div class="dd s${st} ${i===0?"now":""}"><i></i>${DOW[new Date(ds+"T12:00").getDay()]}</div>`;}
+    $("mSub").innerHTML=C.todayDone?`Hoje já conta. ${nxt?`Faltam <b>${nxt-C.n} ${plural(nxt-C.n,"dia","dias")}</b> para ${nxt}.`:"Você passou de todos os marcos."}`:`A corrente depende de hoje: cumpra ${M} até a meia-noite.`;}
+  else if(activeFast()||ABK.some(abOn)){$("mHead").innerHTML=`Hoje começa a <em>corrente</em>`;$("mSub").innerHTML=`Um dia conta quando você cumpre <b>${M}</b>: ${T.need&4?"o jejum até a meta, nada de açúcar e nada de café":"o jejum até a meta e nada de açúcar"}.`;}
+  else{$("mHead").innerHTML=`Suas metas, <em>um placar</em>`;$("mSub").innerHTML=`Jejum, zero açúcar e zero café. Cada dia com todas cumpridas vira um elo da corrente.`;}
+  const f=activeFast(),R=[{c:"--fast",n:"Jejum",ok:T.st&1,t:T.st&1?"meta cumprida":f?"faltam "+hm(f.goal*36e5-(Date.now()-f.start)):"não começou"}];
+  ABK.forEach(k=>{if(k==="coffee"&&!(T.need&4)&&!abOn(k))return;const ok=T.st&BIT[k];R.push({c:AB[k].c,n:AB[k].name,ok,t:!abOn(k)?(S[k].runs.length?"parado":"não começou"):ok?"limpo até agora":"recaída hoje"});});
+  let w="";const t=today();for(let i=6;i>=0;i--){const ds=addDays(t,-i),I=dayInfo(ds,C.X);w+=`<div class="dd ${I.ok?"s3":I.st?"part":""} ${i===0?"now":""}"><i${!I.ok&&I.st?` style="${dotStyle(I)}"`:""}></i>${DOW[new Date(ds+"T12:00").getDay()]}</div>`;}
   let risk="";
   if(C.n>0&&!C.todayDone)risk=`<span class="hot">Em jogo hoje:</span> corrente de <b>${C.n} ${plural(C.n,"dia","dias")}</b>. Recorde: <b>${C.best}</b>.`;
   else if(C.n>0)risk=`Recorde da corrente: <b>${C.best} ${plural(C.best,"dia","dias")}</b>${C.n>=C.best?" · você está nele agora":` · faltam ${C.best-C.n+1} para bater`}.`;
-  else risk=C.best>0?`Seu recorde é <b>${C.best} ${plural(C.best,"dia","dias")}</b>. A próxima corrente começa hoje.`:`Dia com as duas metas cumpridas fica dourado.`;
-  $("dual").innerHTML=`<div class="todo"><div class="td ${fOk?"ok":""}" style="--c:var(--fast)"><i>${fOk?"✓":""}</i><div><b>Jejum</b><span>${fTxt}</span></div></div><div class="td ${sOk?"ok":""}" style="--c:var(--sug)"><i>${sOk?"✓":""}</i><div><b>Zero açúcar</b><span>${sTxt}</span></div></div></div><div class="week">${w}</div><div class="risk">${risk}</div>`;
+  else risk=C.best>0?`Seu recorde é <b>${C.best} ${plural(C.best,"dia","dias")}</b>. A próxima corrente começa hoje.`:`Dia com todas as metas cumpridas fica dourado.`;
+  $("dual").innerHTML=`<div class="todo ${R.length>2?"n3":""}">${R.map(r=>`<div class="td ${r.ok?"ok":""}" style="--c:var(${r.c})"><i>${r.ok?"✓":""}</i><div><b>${r.n}</b><span>${r.t}</span></div></div>`).join("")}</div><div class="week">${w}</div><div class="risk">${risk}</div>`;
 }
 function ruleHTML(fr,goalFr,goalLbl,n){let s="";for(let i=0;i<n;i++){const w=clamp(fr*n-i,0,1)*100;s+=`<i><b style="width:${w.toFixed(1)}%"></b></i>`;}
   return s+(goalFr!=null?`<div class="gm" style="left:${(goalFr*100).toFixed(2)}%"><span>${goalLbl}</span></div>`:"");}
-let fCur=-9,sCur=-9;
+let fCur=-9;const abCur={};
 function renderFast(){
   const f=activeFast();fCur=-9;
   if(f){
@@ -489,63 +545,61 @@ function liveFast(){
   $("fRec").innerHTML=best?(h<best?`Recorde: <b>${hm(best*36e5)}</b> · faltam ${hm(best*36e5-el)} para bater`:`<b>Novo recorde em andamento:</b> ${hm(el)}`):"Primeiro jejum registrado: este vira seu recorde.";
   if(h>=goal&&!f.cel&&!$("modal").classList.contains("on")){f.cel=1;persist();renderMast();goalModal(f);}
 }
-function renderSugar(){
-  const s=S.sugar;sCur=-9;
-  if(sgOn()){const n=s.urges[today()]||0;
-    $("sActs").innerHTML=`<div class="row2"><button class="btn ghost" id="sUrge">Vontade · respirar</button><button class="btn bad" id="sRel">Recaí</button></div>
-      <details class="adj"><summary>Ajustar início${n?" · "+n+" "+plural(n,"vontade vencida","vontades vencidas")+" hoje":""}</summary><span class="lbl">Último açúcar foi em</span><input type="datetime-local" id="sStartIn" value="${toLocalInput(s.start)}"></details>`;
-    $("sUrge").onclick=()=>urgeModal("sug");$("sRel").onclick=relapseModal;
-    $("sStartIn").onchange=e=>{const t=Date.parse(e.target.value);if(t&&t<Date.now()){const old=s.start,cl={};Object.keys(s.claimed).forEach(key=>{const [a,b]=key.split(":");cl[(+a===old?t:a)+":"+b]=s.claimed[key];});s.claimed=cl;s.start=t;persist();renderAll();}};
-  } else {$("sActs").innerHTML=`<button class="btn" id="sStart">Começar zero açúcar</button>`;$("sStart").onclick=sugarModal;}
-  liveSugar();
+const cntHTML=c=>c.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+function renderAb(k){
+  const D=AB[k],s=S[k],p=D.p;abCur[k]=-9;
+  if(abOn(k)){const n=s.urges[today()]||0;
+    $(p+"Acts").innerHTML=`<div class="row2"><button class="btn ghost" id="${p}Urge">Vontade · respirar</button><button class="btn bad" id="${p}Rel">Recaí</button></div>
+      <details class="adj"><summary>Ajustar início${n?" · "+n+" "+plural(n,"vontade vencida","vontades vencidas")+" hoje":""}</summary><span class="lbl">Último ${D.what} foi em</span><input type="datetime-local" id="${p}StartIn" value="${toLocalInput(s.start)}"></details>`;
+    $(p+"Urge").onclick=()=>urgeModal(k);$(p+"Rel").onclick=()=>relapseModal(k);
+    $(p+"StartIn").onchange=e=>{const t=Date.parse(e.target.value);if(t&&t<Date.now()){const old=s.start,cl={};Object.keys(s.claimed).forEach(key=>{const [a,b]=key.split(":");cl[(+a===old?t:a)+":"+b]=s.claimed[key];});s.claimed=cl;s.start=t;persist();renderAll();}};
+  } else {$(p+"Acts").innerHTML=`<button class="btn" id="${p}Start">Começar ${D.name.toLowerCase()}</button>`;$(p+"Start").onclick=()=>abModal(k);}
+  liveAb(k);
 }
-function liveSugar(){
-  const s=S.sugar,now=Date.now(),best=sgBest();
-  if(!sgOn()){
-    const wk=sgAv(7*864e5);$("sChip").textContent=SCOPES[s.scope].toLowerCase();
-    $("sT").innerHTML="0<small>d</small> 00:00:00";$("sS").innerHTML=`Com ~<b>${num(s.base)} kcal</b> de açúcar por dia, cortar dá isso por semana:`;
-    $("sCnt").innerHTML=`<div><span>Açúcar</span><b>${gram(wk.g)}</b></div><div><span>Kcal</span><b>${num(wk.kcal)}</b></div><div><span>Gordura ≈</span><b>${gram(wk.fat*1000)}</b></div>`;
-    if(sCur!==-1){sCur=-1;$("sRule").innerHTML=ruleHTML(0,null,"",7);$("sPh").innerHTML=`<div class="phk">PRIMEIRA FASE</div><div class="phn">${SP[0].n}</div><p>Sete fases até o hábito formado, em 66 dias. Os três primeiros dias são os mais difíceis; depois a vontade cai.</p>`;}
-    $("sRec").innerHTML=best?`Seu recorde: <b>${dh(best*864e5)}</b>`:"";return;
+function liveAb(k){
+  const D=AB[k],s=S[k],p=D.p,now=Date.now(),best=abBest(k),N0=D.ph.length;
+  if(!abOn(k)){
+    const W=D.week();$(p+"Chip").textContent=D.scopes[s.scope].toLowerCase();
+    $(p+"T").innerHTML="0<small>d</small> 00:00:00";$(p+"S").innerHTML=W.lead;$(p+"Cnt").innerHTML=cntHTML(W.c);
+    if(abCur[k]!==-1){abCur[k]=-1;$(p+"Rule").innerHTML=ruleHTML(0,null,"",N0);$(p+"Ph").innerHTML=`<div class="phk">PRIMEIRA FASE</div><div class="phn">${D.ph[0].n}</div><p>${D.intro}</p>`;}
+    $(p+"Rec").innerHTML=best?`Seu recorde: <b>${dh(best*864e5)}</b>`:"";return;
   }
-  const ms=now-s.start,h=ms/36e5,k=sPhase(h),P=SP[k],A=sgAv(ms),d=ms/864e5,nm=SUG_M.find(m=>m>d);
-  $("sChip").textContent="fase "+(k+1)+" de 7";
-  const D=Math.floor(ms/864e5);$("sT").innerHTML=D+"<small>d</small> "+hms(ms-D*864e5);
-  $("sS").innerHTML=nm?`Próximo marco: <b>${nm} ${plural(nm,"dia","dias")}</b> · faltam <b>${dh((nm-d)*864e5)}</b>`:`<b>Todos os marcos batidos.</b>`;
-  const prev=[0,...SUG_M].filter(m=>m<=d).pop();
-  $("sRule").innerHTML=ruleHTML(nm?clamp((d-prev)/(nm-prev),0,1):1,null,"",7);
-  $("sCnt").innerHTML=`<div><span>Açúcar evitado</span><b>${gram(A.g)}</b></div><div><span>Latas de refri</span><b>${A.cans.toFixed(1).replace(".",",")}</b></div><div><span>Gordura ≈</span><b>${gram(A.fat*1000)}</b></div>`;
-  if(sCur!==k){if(sCur>=0&&k>sCur)toast("Nova fase: "+P.n);sCur=k;
-    $("sPh").innerHTML=`<div class="phk">AGORA NO CORPO · ${P.t.toUpperCase()}</div><div class="phn">${P.n}</div><p>${P.sci}</p><div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${sgFeel(P)}</div><div class="next" id="sNext"></div>`;}
-  const N=SP[k+1];$("sNext").innerHTML=N?`Em <b>${dh(N.h*36e5-ms)}</b>: ${N.n.toLowerCase()}.`:"";
-  $("sRec").innerHTML=best>d+1e-6?`Recorde: <b>${dh(best*864e5)}</b> · faltam ${dh((best-d)*864e5)} para bater`:(s.runs.length?`<b>Novo recorde em andamento.</b>`:"Primeira vez: cada hora já é recorde.");
+  const ms=now-s.start,h=ms/36e5,i=abPhase(k,h),P=D.ph[i],d=ms/864e5,nm=D.miles.find(m=>m>d);
+  $(p+"Chip").textContent="fase "+(i+1)+" de "+N0;
+  const Dd=Math.floor(ms/864e5);$(p+"T").innerHTML=Dd+"<small>d</small> "+hms(ms-Dd*864e5);
+  $(p+"S").innerHTML=nm?`Próximo marco: <b>${nm} ${plural(nm,"dia","dias")}</b> · faltam <b>${dh((nm-d)*864e5)}</b>`:`<b>Todos os marcos batidos.</b>`;
+  const prev=[0,...D.miles].filter(m=>m<=d).pop();
+  $(p+"Rule").innerHTML=ruleHTML(nm?clamp((d-prev)/(nm-prev),0,1):1,null,"",N0);
+  $(p+"Cnt").innerHTML=cntHTML(D.cnt(ms));
+  if(abCur[k]!==i){if(abCur[k]>=0&&i>abCur[k])toast("Nova fase: "+P.n);abCur[k]=i;
+    $(p+"Ph").innerHTML=`<div class="phk">AGORA NO CORPO · ${P.t.toUpperCase()}</div><div class="phn">${P.n}</div><p>${P.sci}</p><div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${D.feel(P,i)}</div><div class="next" id="${p}Next"></div>`;}
+  const N=D.ph[i+1];$(p+"Next").innerHTML=N?`Em <b>${dh(N.h*36e5-ms)}</b>: ${N.n.toLowerCase()}.`:"";
+  $(p+"Rec").innerHTML=best>d+1e-6?`Recorde: <b>${dh(best*864e5)}</b> · faltam ${dh((best-d)*864e5)} para bater`:(s.runs.length?`<b>Novo recorde em andamento.</b>`:"Primeira vez: cada hora já é recorde.");
 }
 
 /* ---- comemorações ---- */
 function goalModal(f){
-  const C=chainInfo();
+  const C=chainInfo(),T=C.T,o=T.need&~1,oOk=(T.st&o)===o;
   modal(`<div class="mh">Meta de ${f.goal}h cumprida</div><div class="msub">Fase atual: <b>${FP[fPhase(fastH(f))].n.toLowerCase()}</b>. Você pode seguir ou quebrar agora.</div>
-    <ul class="box loss gain">${C.todayS&2?`<li>Com o zero açúcar limpo, <b>hoje conta para a corrente</b>${C.n?": "+C.n+" "+plural(C.n,"dia","dias"):""}</li>`:sgOn()?"":`<li>Ative o zero açúcar para os dias contarem em dobro</li>`}<li>Cada minuto a partir daqui é bônus, até 24h</li></ul>
+    <ul class="box loss gain">${oOk?`<li>Com ${o&4?"açúcar e café":"o açúcar"} limpos, <b>hoje conta para a corrente</b>${C.n?": "+C.n+" "+plural(C.n,"dia","dias"):""}</li>`:""}${abOn("sugar")?"":`<li>Ative o zero açúcar para os dias contarem na corrente</li>`}<li>Cada minuto a partir daqui é bônus, até 24h</li></ul>
     <button class="btn" id="mOk" style="--c:var(--fast)">Seguir</button>`);$("mOk").onclick=closeModal;confetti();
 }
-function checkSugarMiles(){
-  const s=S.sugar;if(!sgOn()||$("modal").classList.contains("on"))return;
-  const d=sgDays({start:s.start});let top=null;
-  for(const m of SUG_M){const key=s.start+":"+m;if(d>=m&&!s.claimed[key]){s.claimed[key]=Date.now();top=m;}}
-  if(top==null)return;persist();renderAll();const nx=SUG_M.find(m=>m>top);
-  modal(`<div class="mh">${top} ${plural(top,"dia","dias")} sem açúcar</div><div class="msub">${gram(sgAv(d*864e5).g)} de açúcar que não entraram no seu corpo.</div>
-    <div class="box"><div class="ln"><span>Fase</span><b style="color:var(--sug)">${SP[sPhase(d*24)].n}</b></div><div class="ln"><span>Kcal evitadas</span><b>${num(sgAv(d*864e5).kcal)}</b></div>${nx?`<div class="ln"><span>Próximo marco</span><b>${nx} dias</b></div>`:""}</div>
-    <button class="btn" id="mOk" style="--c:var(--sug)">Continuar</button>`);$("mOk").onclick=closeModal;confetti();
+function checkMiles(k){
+  const D=AB[k],s=S[k];if(!abOn(k)||$("modal").classList.contains("on"))return;
+  const d=abDays({start:s.start});let top=null;
+  for(const m of D.miles){const key=s.start+":"+m;if(d>=m&&!s.claimed[key]){s.claimed[key]=Date.now();top=m;}}
+  if(top==null)return;persist();renderAll();const nx=D.miles.find(m=>m>top);
+  modal(`<div class="mh">${top} ${plural(top,"dia","dias")} sem ${D.what}</div><div class="msub">${D.total(d*864e5)} de ${k==="sugar"?"açúcar":"cafeína"} que não entraram no seu corpo.</div>
+    <div class="box"><div class="ln"><span>Fase</span><b style="color:var(${D.c})">${D.ph[abPhase(k,d*24)].n}</b></div>${nx?`<div class="ln"><span>Próximo marco</span><b>${nx} dias</b></div>`:""}</div>
+    <button class="btn" id="mOk" style="--c:var(${D.c})">Continuar</button>`);$("mOk").onclick=closeModal;confetti();
 }
-function checkDual(){
+function checkDay(){
   const t=today();if(S.seen[t]||$("modal").classList.contains("on"))return;const C=chainInfo();if(!C.todayDone)return;
   S.seen[t]=1;persist();renderMast();const nxt=CHAIN_M.find(m=>m>C.n);
   modal(`<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#26241e" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#f4d58d" stroke-width="10" stroke-linecap="round" stroke-dasharray="${((nxt?C.n/nxt:1)*326.7).toFixed(1)} 400"/></svg><b>${C.n}</b></div>
-    <div class="mh">As duas metas de hoje: feitas</div><div class="msub">Corrente de <b>${C.n} ${plural(C.n,"dia","dias")}</b>${nxt?` · faltam ${nxt-C.n} para ${nxt}`:""}${C.n>=C.best&&C.n>1?" · recorde":""}.</div>
+    <div class="mh">${needN(C.T.need)===3?"As três metas":"As duas metas"} de hoje: feitas</div><div class="msub">Corrente de <b>${C.n} ${plural(C.n,"dia","dias")}</b>${nxt?` · faltam ${nxt-C.n} para ${nxt}`:""}${C.n>=C.best&&C.n>1?" · recorde":""}.</div>
     <button class="btn" id="mOk">Boa</button>`);$("mOk").onclick=closeModal;confetti();
 }
-
-/* ---- começar ---- */
 function holdBtn(btn,fill,go){let t0=0,raf=0,done=false;
   const fire=()=>{if(done)return;done=true;go();};
   const loop=()=>{const p=(performance.now()-t0)/1000;fill.style.width=Math.min(100,p*100)+"%";if(p>=1)fire();else raf=requestAnimationFrame(loop);};
@@ -570,28 +624,27 @@ function startModal(){
   holdBtn($("oSw"),$("oFill"),()=>{S.settings.why=$("oWhy").value.trim().slice(0,120);S.settings.plan=plan;S.settings.fastGoal=goal;closeModal();
     if(!activeFast()){S.fasts.push({start:Date.now()-off*36e5,end:null,goal,urges:0});persist();}renderAll();toast("Jejum começou. Meta: "+goal+"h");});
 }
-function sugarModal(){
-  const s=S.sugar;let scope=s.scope,off=0;const O=[0,3,6,12,18];
-  modal(`<div class="mh">Zero açúcar</div><div class="msub">Este contador corre em dias. Os três primeiros são os mais difíceis.</div>
-    <span class="lbl">O que entra</span><div class="opt" id="pS" style="--c:var(--sug)"></div>
-    <span class="lbl">Último açúcar foi há</span><div class="opt" id="pO" style="--c:var(--sug)"></div>
-    <span class="lbl">Açúcar que eu tomava por dia (kcal)</span><input id="pB" type="number" inputmode="numeric" value="${s.base}">
+function abModal(k){
+  const D=AB[k],s=S[k],keys=Object.keys(D.scopes);let scope=s.scope,off=0;const O=[0,3,6,12,18];
+  modal(`<div class="mh">${D.name}</div><div class="msub">${D.modalSub}</div>
+    <span class="lbl">O que entra</span><div class="opt" id="pS" style="--c:var(${D.c})"></div>
+    <span class="lbl">Último ${D.what} foi há</span><div class="opt" id="pO" style="--c:var(${D.c})"></div>
+    <span class="lbl">${D.baseLbl}</span><input id="pB" type="number" inputmode="numeric" value="${s.base}">
     <div class="box" id="pBox"></div>
-    <div style="margin-top:16px"><button class="btn hold" id="pSw" style="--c:var(--sug)"><i class="fill" id="pFill"></i><span>Segure para começar</span></button></div>
+    <div style="margin-top:16px"><button class="btn hold" id="pSw" style="--c:var(${D.c})"><i class="fill" id="pFill"></i><span>Segure para começar</span></button></div>
     <button class="link" id="pNo">Agora não</button>`);
   $("pNo").onclick=closeModal;
-  const draw=()=>{pills("pS",[SCOPES.liquido,SCOPES.total],i=>(i?"total":"liquido")===scope,i=>{scope=i?"total":"liquido";draw();});pills("pO",O.map(o=>o?o+"h":"agora"),i=>O[i]===off,i=>{off=O[i];draw();});
-    const b=parseInt($("pB").value)||s.base,wk=b*7;
-    $("pBox").innerHTML=`<div class="ln"><span>Por semana</span><b>${num(wk)} kcal</b></div><div class="ln"><span>Gordura equivalente</span><b>${gram(wk/7.7)}/sem</b></div><div class="ln"><span>${scope==="liquido"?"Pode":"Também pode"}</span><b>${scope==="liquido"?"zero e adoçante":"fruta inteira"}</b></div>`;};
+  const draw=()=>{pills("pS",keys.map(x=>D.scopes[x]),i=>keys[i]===scope,i=>{scope=keys[i];draw();});pills("pO",O.map(o=>o?o+"h":"agora"),i=>O[i]===off,i=>{off=O[i];draw();});
+    const b=parseInt($("pB").value)||s.base;$("pBox").innerHTML=D.modalBox(b,scope);};
   draw();$("pB").oninput=draw;
-  holdBtn($("pSw"),$("pFill"),()=>{const b=parseInt($("pB").value);if(b>=50&&b<=3000)s.base=b;s.scope=scope;if(!sgOn())s.start=Date.now()-off*36e5;persist();closeModal();renderAll();toast("Zero açúcar começou.");});
+  holdBtn($("pSw"),$("pFill"),()=>{const b=parseInt($("pB").value);if(b>=D.baseMin&&b<=D.baseMax)s.base=b;s.scope=scope;if(!abOn(k))s.start=Date.now()-off*36e5;persist();closeModal();renderAll();toast(D.name+" começou.");});
 }
 
 /* ---- fome e vontade ---- */
 let urgeT=null;
 function urgeModal(kind){
-  const sg=kind==="sug",w=(S.settings.why||"").trim(),plan=sg?"Coca zero, água com gás ou café com adoçante":PLANS[S.settings.plan||0];
-  modal(`<div style="--c:var(${sg?"--sug":"--fast"})"><div class="mh">${sg?"A vontade passa":"A fome passa"}</div><div class="msub">${sg?"A vontade de doce sobe, faz pico e desce em minutos.":"A fome vem em ondas: sobe, faz pico e desce."} Você não precisa obedecer, só atravessar.</div>
+  const ab=AB[kind],w=(S.settings.why||"").trim(),plan=ab?ab.plan():PLANS[S.settings.plan||0];
+  modal(`<div style="--c:var(${ab?ab.c:"--fast"})"><div class="mh">${ab?"A vontade passa":"A fome passa"}</div><div class="msub">${ab?ab.urgeMsg:"A fome vem em ondas: sobe, faz pico e desce."} Você não precisa obedecer, só atravessar.</div>
     <div class="breath"><i id="bq"></i></div><div class="bt" id="bTx">INSPIRA</div><div class="msub" id="bLf" style="margin-top:4px"></div>
     ${w?`<div class="why">“${esc(w)}”</div>`:""}<div class="box" style="text-align:center">Depois: <b>${esc(plan)}</b></div>
     <button class="btn" id="bSurf" disabled>Respirando…</button><button class="link" id="bCl">Fechar</button></div>`);
@@ -600,8 +653,8 @@ function urgeModal(kind){
   const step=()=>{const q=$("bq");if(!q)return;const el=Date.now()-t0,ph=Math.floor(el/4000)%4;
     if(ph!==last){last=ph;$("bTx").textContent=TX[ph];if(ph===0){q.style.width="100%";q.style.height="100%";}if(ph===2){q.style.width="40%";q.style.height="40%";}}
     if(el<dur){$("bLf").textContent=Math.ceil((dur-el)/1000)+" s";urgeT=setTimeout(step,250);return;}
-    $("bLf").textContent="Atravessou.";const b=$("bSurf");b.disabled=false;b.textContent=sg?"Venci a vontade":"Venci a fome";
-    b.onclick=()=>{closeModal();if(sg){const d=today();S.sugar.urges[d]=(S.sugar.urges[d]||0)+1;persist();toast("Vontade vencida · "+S.sugar.urges[d]+" hoje");renderSugar();}
+    $("bLf").textContent="Atravessou.";const b=$("bSurf");b.disabled=false;b.textContent=ab?"Venci a vontade":"Venci a fome";
+    b.onclick=()=>{closeModal();if(ab){const d=today();S[kind].urges[d]=(S[kind].urges[d]||0)+1;persist();toast("Vontade vencida · "+S[kind].urges[d]+" hoje");renderAb(kind);}
       else{const f=activeFast();if(f){f.urges=(f.urges||0)+1;persist();toast("Fome vencida · "+f.urges+" neste jejum");}}};
   };setTimeout(step,60);
 }
@@ -611,7 +664,7 @@ function tryEnd(){
   const f=activeFast();if(!f)return;const h=fastH(f);
   if(h<.5){confirmBox("Jejum de menos de 30 min. Descartar?",()=>{S.fasts=S.fasts.filter(x=>x!==f);persist();renderAll();});return;}
   if(f.goal&&h<f.goal){
-    const C=chainInfo(),w=(S.settings.why||"").trim(),k=fPhase(h),atStake=!(C.todayS&1)&&(C.todayS&2);
+    const C=chainInfo(),T=C.T,o=T.need&~1,w=(S.settings.why||"").trim(),k=fPhase(h),atStake=!(T.st&1)&&(T.st&o)===o;
     modal(`<div class="mh">Faltam ${hm(f.goal*36e5-(Date.now()-f.start))}</div><div class="msub">Você já fez <b>${Math.floor(h/f.goal*100)}%</b> da meta de ${f.goal}h. Está em <b>${FP[k].n.toLowerCase()}</b>.</div>
       <ul class="box loss">${atStake?`<li>Hoje não entra na corrente${C.n?` e a corrente de <b>${C.n} ${plural(C.n,"dia","dias")}</b> quebra`:""}</li>`:""}${FP[k+1]?`<li>A próxima fase, ${FP[k+1].n.toLowerCase()}, chega em ${hm(FP[k+1].h*36e5-h*36e5)}</li>`:""}<li>O jejum fica registrado como não cumprido</li></ul>
       ${w?`<div class="why">“${esc(w)}”</div>`:""}
@@ -627,60 +680,66 @@ function finishFast(){
   const h=fastH(f),hit=hitOf(f),k=fPhase(h),C=chainInfo();renderAll();
   modal(`<div class="mh">${hit?"Jejum cumprido":"Jejum encerrado"}</div><div class="msub"><b>${hm(f.end-f.start)}</b> · chegou em ${FP[k].n.toLowerCase()}${h>best0&&best0>0?" · <b>novo recorde</b>":""}</div>
     <div class="box"><div class="ln"><span>Meta</span><b>${f.goal}h ${hit?"✓":"✕"}</b></div><div class="ln"><span>Fomes vencidas</span><b>${f.urges||0}</b></div><div class="ln"><span>Corrente</span><b>${C.n} ${plural(C.n,"dia","dias")}${C.todayDone?" · hoje conta":""}</b></div></div>
-    ${hit&&!(C.todayS&2)&&sgOn()?`<p class="msub">Falta o zero açúcar até a meia-noite para hoje contar.</p>`:""}
+    ${hit&&!C.todayDone&&ABK.some(abOn)?`<p class="msub">Falta ficar limpo até a meia-noite para hoje contar.</p>`:""}
     <p class="msub" style="font-size:15px">Quebre com proteína e algo leve. Sem exagerar no primeiro prato.</p><button class="btn" id="mOk" style="--c:var(--fast)">Fechar</button>`);
   $("mOk").onclick=closeModal;if(hit)confetti();
 }
-function relapseModal(){
-  const s=S.sugar;if(!sgOn())return;const ms=Date.now()-s.start,C=chainInfo(),W=["Refri","Café adoçado","Energético","Suco","Doce","Outro"];let why=null;
-  modal(`<div class="mh">Recaiu?</div><div class="msub">Você ficou <b>${dh(ms)}</b> sem açúcar. Isso continua no seu histórico.</div>
-    <ul class="box loss"><li>O contador volta a zero</li>${C.n?`<li>A corrente de <b>${C.n} ${plural(C.n,"dia","dias")}</b> quebra hoje</li>`:""}<li>Você volta para a fase 1: ${SP[0].n.toLowerCase()}</li></ul>
-    <span class="lbl">O que foi?</span><div class="opt" id="rW" style="--c:var(--sug)"></div>
-    <div style="margin-top:14px"><button class="btn" id="rS" style="--c:var(--sug)">Respirar 1 minuto antes</button></div>
+function relapseModal(k){
+  const D=AB[k],s=S[k];if(!abOn(k))return;const ms=Date.now()-s.start,C=chainInfo(),W=D.why;let why=null;
+  modal(`<div class="mh">Recaiu?</div><div class="msub">Você ficou <b>${dh(ms)}</b> sem ${D.what}. Isso continua no seu histórico.</div>
+    <ul class="box loss"><li>O contador volta a zero</li>${C.n&&(C.T.need&BIT[k])?`<li>A corrente de <b>${C.n} ${plural(C.n,"dia","dias")}</b> quebra hoje</li>`:""}<li>Você volta para a fase 1: ${D.ph[0].n.toLowerCase()}</li></ul>
+    <span class="lbl">O que foi?</span><div class="opt" id="rW" style="--c:var(${D.c})"></div>
+    <div style="margin-top:14px"><button class="btn" id="rS" style="--c:var(${D.c})">Respirar 1 minuto antes</button></div>
     <div style="margin-top:8px"><button class="btn ghost" id="rR">Recaí · recomeçar agora</button></div>
-    <button class="link" id="rE" style="color:var(--bad)">Parar o zero açúcar</button><button class="link" id="rN">Voltar</button>`);
+    <button class="link" id="rE" style="color:var(--bad)">Parar o ${D.name.toLowerCase()}</button><button class="link" id="rN">Voltar</button>`);
   const draw=()=>pills("rW",W,i=>W[i]===why,i=>{why=W[i];draw();});draw();
-  const end=restart=>{const t=Date.now();if(t-s.start>=36e5)s.runs.push({start:s.start,end:t,why:why||undefined});s.start=restart?t:null;persist();closeModal();renderAll();toast(restart?"Contador zerado. Recomeça agora.":"Zero açúcar pausado.");};
-  $("rS").onclick=()=>urgeModal("sug");$("rR").onclick=()=>end(true);$("rE").onclick=()=>confirmBox("Parar o zero açúcar?",()=>end(false));$("rN").onclick=closeModal;
+  const end=restart=>{const t=Date.now();if(t-s.start>=36e5)s.runs.push({start:s.start,end:t,why:why||undefined});s.start=restart?t:null;persist();closeModal();renderAll();toast(restart?"Contador zerado. Recomeça agora.":D.name+" pausado.");};
+  $("rS").onclick=()=>urgeModal(k);$("rR").onclick=()=>end(true);$("rE").onclick=()=>confirmBox("Parar o "+D.name.toLowerCase()+"?",()=>end(false));$("rN").onclick=closeModal;
 }
-
 /* ================= FASES ================= */
 let phK="fast";
 function renderPhases(){
-  const fast=phK==="fast",f=activeFast(),now=Date.now();
+  const ab=AB[phK],f=activeFast(),now=Date.now();
   document.querySelectorAll("#phSeg button").forEach(b=>b.classList.toggle("on",b.dataset.k===phK));
-  const L=fast?FP:SP,h=fast?(f?(now-f.start)/36e5:-1):(sgOn()?(now-S.sugar.start)/36e5:-1),k=h<0?-1:fast?fPhase(h):sPhase(h);
-  $("phHead").textContent=fast?"Jejum, hora a hora":"Zero açúcar, dia a dia";
-  $("phList").innerHTML=L.map((p,i)=>{const cls=k<0?"fut":i<k?"done":i===k?"cur":"fut";const t=fast?p.h+"–"+p.e+"h":p.t;
-    const when=cls==="cur"?"VOCÊ ESTÁ AQUI · "+t:cls==="fut"&&k>=0?"em "+(fast?hm(p.h*36e5-h*36e5):dh(p.h*36e5-h*36e5))+" · "+t:t;
-    return `<li class="st ${cls}" style="--c:var(${fast?"--fast":"--sug"})"><div class="dot"></div><div><small>${when}</small><h3>${p.n}</h3><p>${p.sci}</p>${cls==="cur"?`<div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${fast?p.feel:sgFeel(p)}</div>`:""}</div></li>`;}).join("");
-  $("phNote").textContent=fast?"Faixas médias. O ritmo real depende do que você comeu antes, do treino e do sono.":"Faixas aproximadas, baseadas em estudos de redução de açúcar e de formação de hábito. Cada pessoa tem o seu ritmo.";
+  const L=ab?ab.ph:FP,h=ab?(abOn(phK)?(now-S[phK].start)/36e5:-1):(f?(now-f.start)/36e5:-1),k=h<0?-1:ab?abPhase(phK,h):fPhase(h),col=ab?ab.c:"--fast";
+  $("phHead").textContent=ab?ab.name+", dia a dia":"Jejum, hora a hora";
+  $("phList").innerHTML=L.map((p,i)=>{const cls=k<0?"fut":i<k?"done":i===k?"cur":"fut";const t=ab?p.t:p.h+"–"+p.e+"h";
+    const when=cls==="cur"?"VOCÊ ESTÁ AQUI · "+t:cls==="fut"&&k>=0?"em "+(ab?dh(p.h*36e5-h*36e5):hm(p.h*36e5-h*36e5))+" · "+t:t;
+    return `<li class="st ${cls}" style="--c:var(${col})"><div class="dot"></div><div><small>${when}</small><h3>${p.n}</h3><p>${p.sci}</p>${cls==="cur"?`<div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${ab?ab.feel(p,i):p.feel}</div>`:""}</div></li>`;}).join("");
+  $("phNote").textContent=!ab?"Faixas médias. O ritmo real depende do que você comeu antes, do treino e do sono.":phK==="coffee"?"Faixas da revisão de Juliano e Griffiths (2004) sobre abstinência de cafeína. A intensidade depende de quanto você tomava por dia.":"Faixas aproximadas, baseadas em estudos de redução de açúcar e de formação de hábito. Cada pessoa tem o seu ritmo.";
 }
 
 /* ================= PROGRESSO ================= */
+function histAb(k,id){
+  const runs=abRuns(k),D=AB[k];
+  $(id).innerHTML=runs.length?runs.slice().reverse().slice(0,12).map(r=>{const d=new Date(r.start);return `<li><div class="d"><b>${dh((r.end||Date.now())-r.start)}</b><small>desde ${DOW[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} ${hhmm(d)}${r.why?" · recaída: "+esc(r.why):""}</small></div><span class="tag ${r.end?"":"ok"}" style="--c:var(${D.c})">${r.end?"encerrado":"em curso"}</span></li>`;}).join(""):`<li class="mute">Nenhum período ainda.</li>`;
+}
 function renderProg(){
   const C=chainInfo(),t=today(),now=new Date();
   $("pHead").innerHTML=C.n?`<em style="font-style:italic;color:var(--both)">${C.n}</em> ${plural(C.n,"dia","dias")} de corrente`:"A corrente";
-  $("pSub").textContent=`Recorde: ${C.best} ${plural(C.best,"dia","dias")} com as duas metas.`;
+  $("pSub").textContent=`Recorde: ${C.best} ${plural(C.best,"dia","dias")} com todas as metas.`;
   const dow=(now.getDay()+6)%7,start=addDays(t,-dow-63);let cells="",n3=0;
-  for(let i=0;i<70;i++){const ds=addDays(start,i),fut=ds>t,st=fut?0:dayState(ds,C.F,C.R);if(st===3)n3++;cells+=`<i class="s${st} ${ds===t?"now":""} ${fut?"fut":""}" title="${fmtD(ds)}"></i>`;}
+  for(let i=0;i<70;i++){const ds=addDays(start,i),fut=ds>t,I=fut?{st:0,need:3,ok:false}:dayInfo(ds,C.X);if(I.ok)n3++;cells+=`<i class="${I.ok?"s3":(I.st&I.need)?"p":""} ${ds===t?"now":""} ${fut?"fut":""}" title="${fmtD(ds)}"></i>`;}
   $("heat").innerHTML=cells;$("heatN").textContent=n3+" "+plural(n3,"dia completo","dias completos");
-  const done=doneFasts(),d30=done.filter(f=>Date.now()-f.end<30*864e5),l7=done.slice(-7),runs=sgRuns(),totG=runs.reduce((a,r)=>a+sgAv((r.end||Date.now())-r.start).g,0),bf=bestFast(),bs=sgBest();
-  $("kp").innerHTML=[["Corrente atual",C.n+" d"],["Recorde da corrente",C.best+" d"],["Jejuns cumpridos em 30 dias",d30.length?Math.round(d30.filter(hitOf).length/d30.length*100)+"%":"—"],["Média dos últimos 7",l7.length?hm(l7.reduce((s,f)=>s+(f.end-f.start),0)/l7.length):"—"],["Maior jejum",bf?hm(bf*36e5):"—"],["Maior período sem açúcar",bs?dh(bs*864e5):"—"],["Açúcar evitado no total",gram(totG)],["Fomes e vontades vencidas",sgUrges()+S.fasts.reduce((s,f)=>s+(f.urges||0),0)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
-  let got=0,tot=0;
-  const row=(lbl,list,v,fmt,left,c)=>{let h=`<div class="msl">${lbl}</div><div class="ms">`;list.forEach(m=>{tot++;const g=v>=m;if(g)got++;h+=`<div class="m ${g?"got":""}" style="--c:var(${c})"><b>${fmt(m)}</b><span>${g?"feito":"faltam "+left(m-v)}</span></div>`;});return h+"</div>";};
-  $("ms").innerHTML=row("Maior jejum",FAST_M,bf,m=>m+"h",x=>hm(x*36e5),"--fast")+row("Sem açúcar",SUG_M,bs,m=>m+(m===1?" dia":" dias"),x=>dh(x*864e5),"--sug")+row("Corrente das duas",CHAIN_M,C.best,m=>m+" dias",x=>x+" d","--both");
-  $("msN").textContent=got+" de "+tot;
+  const done=doneFasts(),d30=done.filter(f=>Date.now()-f.end<30*864e5),l7=done.slice(-7),bf=bestFast(),bs=abBest("sugar"),bc=abBest("coffee");
+  const tot=k=>AB[k].total(abRuns(k).reduce((a,r)=>a+((r.end||Date.now())-r.start),0));
+  $("kp").innerHTML=[["Corrente atual",C.n+" d"],["Recorde da corrente",C.best+" d"],["Jejuns cumpridos em 30 dias",d30.length?Math.round(d30.filter(hitOf).length/d30.length*100)+"%":"—"],["Média dos últimos 7",l7.length?hm(l7.reduce((s,f)=>s+(f.end-f.start),0)/l7.length):"—"],
+    ["Maior jejum",bf?hm(bf*36e5):"—"],["Maior período sem açúcar",bs?dh(bs*864e5):"—"],["Maior período sem café",bc?dh(bc*864e5):"—"],["Fomes e vontades vencidas",ABK.reduce((s,k)=>s+abUrges(k),0)+S.fasts.reduce((s,f)=>s+(f.urges||0),0)],
+    ["Açúcar evitado no total",tot("sugar")],["Cafeína evitada no total",tot("coffee")]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+  let got=0,totM=0;
+  const row=(lbl,list,v,fmt,left,c)=>{let h=`<div class="msl">${lbl}</div><div class="ms">`;list.forEach(m=>{totM++;const g=v>=m;if(g)got++;h+=`<div class="m ${g?"got":""}" style="--c:var(${c})"><b>${fmt(m)}</b><span>${g?"feito":"faltam "+left(m-v)}</span></div>`;});return h+"</div>";};
+  const dd=m=>m+(m===1?" dia":" dias"),dl=x=>dh(x*864e5);
+  $("ms").innerHTML=row("Maior jejum",FAST_M,bf,m=>m+"h",x=>hm(x*36e5),"--fast")+row("Sem açúcar",SUG_M,bs,dd,dl,"--sug")+row("Sem café",CAF_M,bc,dd,dl,"--caf")+row("Corrente de todas",CHAIN_M,C.best,m=>m+" dias",x=>x+" d","--both");
+  $("msN").textContent=got+" de "+totM;
   const fl=done.slice().reverse().slice(0,15);
   $("hF").innerHTML=fl.length?fl.map(x=>{const d=new Date(x.start);return `<li><div class="d"><b>${hm(x.end-x.start)}</b><small>${DOW[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} · meta ${x.goal}h${x.urges?" · "+x.urges+" "+plural(x.urges,"fome vencida","fomes vencidas"):""}</small></div><span class="tag ${hitOf(x)?"ok":""}" style="--c:var(--fast)">${hitOf(x)?"cumprido":"não"}</span><button class="x" data-del="${x.start}" aria-label="Apagar">✕</button></li>`;}).join(""):`<li class="mute">Nenhum jejum ainda.</li>`;
   $("hF").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirmBox("Apagar este jejum?",()=>{S.fasts=S.fasts.filter(x=>String(x.start)!==b.dataset.del);persist();renderAll();}));
-  $("hS").innerHTML=runs.length?runs.slice().reverse().slice(0,12).map(r=>{const d=new Date(r.start);return `<li><div class="d"><b>${dh((r.end||Date.now())-r.start)}</b><small>desde ${DOW[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} ${hhmm(d)}${r.why?" · recaída: "+esc(r.why):""}</small></div><span class="tag ${r.end?"":"ok"}" style="--c:var(--sug)">${r.end?"encerrado":"em curso"}</span></li>`;}).join(""):`<li class="mute">Nenhum período ainda.</li>`;
+  histAb("sugar","hS");histAb("coffee","hC");
   const G=[12,14,16,18,20,24];
   pills("sGoalH",G.map(h=>h+"h"),i=>S.settings.fastGoal===G[i],i=>{S.settings.fastGoal=G[i];persist();renderAll();});
   pills("sPlan",PLANS,i=>(S.settings.plan||0)===i,i=>{S.settings.plan=i;persist();renderProg();});
-  pills("sScope",[SCOPES.liquido,SCOPES.total],i=>(i?"total":"liquido")===S.sugar.scope,i=>{S.sugar.scope=i?"total":"liquido";persist();renderAll();});
+  ABK.forEach(k=>{const D=AB[k],keys=Object.keys(D.scopes);pills("sc_"+k,keys.map(x=>D.scopes[x]),i=>keys[i]===S[k].scope,i=>{S[k].scope=keys[i];persist();renderAll();});if(document.activeElement!==$("bs_"+k))$("bs_"+k).value=S[k].base;});
   if(document.activeElement!==$("sWhy"))$("sWhy").value=S.settings.why||"";
-  if(document.activeElement!==$("sBase"))$("sBase").value=S.sugar.base;
   renderInstall();
 }
 let deferredPrompt=null;
@@ -782,7 +841,11 @@ $("wM").onclick=()=>{const v=parseFloat($("wIn").value)||0;$("wIn").value=(v-.1)
 $("wP").onclick=()=>{const v=parseFloat($("wIn").value)||0;$("wIn").value=(v+.1).toFixed(1);};
 $("wDate").onchange=syncW;$("wSave").onclick=saveWeight;
 $("sWhy").oninput=e=>{S.settings.why=e.target.value.slice(0,120);persist();};
-$("sBase").onchange=e=>{const v=parseInt(e.target.value);if(v>=50&&v<=3000){S.sugar.base=v;persist();}renderAll();};
+function buildAbSettings(){
+  $("abSet").innerHTML=ABK.map(k=>{const D=AB[k];return `<span class="lbl">${D.name}: o que entra</span><div class="opt" id="sc_${k}" style="--c:var(${D.c})"></div><span class="lbl">${D.baseLbl}</span><input id="bs_${k}" type="number" inputmode="numeric"><p class="note">${D.baseNote}</p>`;}).join("");
+  ABK.forEach(k=>{const D=AB[k];$("bs_"+k).onchange=e=>{const v=parseInt(e.target.value);if(v>=D.baseMin&&v<=D.baseMax){S[k].base=v;persist();}renderAll();};});
+}
+buildAbSettings();
 $("sGoal").onchange=e=>{const v=parseFloat(String(e.target.value).replace(",","."));if(v>0&&v<30){S.settings.goalFat=v;persist();renderAll();}};
 $("sDate").onchange=e=>{if(e.target.value){S.settings.goalDate=e.target.value;persist();renderAll();}};
 $("sTdee").onchange=e=>{const v=parseInt(e.target.value);if(v>1000&&v<6000){S.settings.tdee=v;persist();renderAll();}};
@@ -794,14 +857,14 @@ $("bImp").onclick=()=>{try{const o=JSON.parse($("impTxt").value);if(!o||!Array.i
 $("bReset").onclick=()=>confirmBox("Apagar todos os dados?",()=>{const h=S.hero;S=hydrate({hero:h});persist();renderAll();});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if(curView==="prog")renderInstall();});
 
-function renderAll(){renderMast();renderFast();renderSugar();if(curView==="fases")renderPhases();if(curView==="prog")renderProg();if(curView==="peso")renderWeight();}
+function renderAll(){renderMast();renderFast();ABK.forEach(renderAb);if(curView==="fases")renderPhases();if(curView==="prog")renderProg();if(curView==="peso")renderWeight();}
 let lastDay=today(),tickN=0;
 function tick(){
   tickN++;
   if(today()!==lastDay){lastDay=today();renderAll();}
-  if(curView==="hoje"){liveFast();liveSugar();if(tickN%15===0)renderMast();}
+  if(curView==="hoje"){liveFast();ABK.forEach(liveAb);if(tickN%15===0)renderMast();}
   else if(curView==="fases"&&tickN%30===0)renderPhases();
-  checkSugarMiles();checkDual();
+  ABK.forEach(checkMiles);checkDay();
 }
 
 /* ================= BOOT ================= */
