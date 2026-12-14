@@ -101,6 +101,15 @@ h1 em{font-style:italic;color:var(--both)}
 .opt{display:flex;flex-wrap:wrap;gap:6px}
 .opt button{min-height:42px;padding:8px 13px;border:1px solid var(--line2);border-radius:99px;font-weight:600;font-size:15px}
 .opt button.on{background:var(--c,var(--both));border-color:transparent;color:#14120d}
+.coach{font:italic 400 18px/1.35 var(--disp);color:var(--ink);margin-top:12px;padding-left:12px;border-left:2px solid var(--c);text-wrap:pretty}
+.coach:empty{display:none}
+.ben{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bi{position:relative;padding:5px 0 5px 24px;font-size:15px;color:#d9d2c3}
+.bi::before{position:absolute;left:0;font-weight:700}
+.bi.ok::before{content:"✓";color:var(--c)}
+.bi.nx{color:var(--mute)}.bi.nx::before{content:"○";left:2px;color:var(--dim)}
+.bi.nx b{color:var(--ink);font-weight:600}
+.bi small{display:block;font-size:12px;color:var(--dim)}
 .warn{margin-top:12px;padding:10px 12px;border:1px solid rgba(227,99,75,.5);border-radius:10px;color:#f3c1b6;font-size:15px}
 </style>
   <div class="wrap">
@@ -108,27 +117,30 @@ h1 em{font-style:italic;color:var(--both)}
     <div class="dual" id="dual"></div>
     <article class="goal fastC" id="cFast">
       <div class="gh"><span class="gk">JEJUM</span><span class="chip" id="fChip"></span></div>
-      <div class="big" id="fT">00:00:00</div><div class="gs" id="fS"></div>
+      <div class="big" id="fT">00:00:00</div><div class="gs" id="fS"></div><div class="coach" id="fCo"></div>
       <div class="rule" id="fRule"></div>
       <div class="ph" id="fPh"></div>
+      <div id="fBen"></div>
       <div class="rec" id="fRec"></div>
       <div class="acts" id="fActs"></div>
     </article>
     <article class="goal sugC" id="cSug">
       <div class="gh"><span class="gk">ZERO AÇÚCAR</span><span class="chip" id="sChip"></span></div>
-      <div class="big" id="sT">0<small>d</small> 00:00:00</div><div class="gs" id="sS"></div>
+      <div class="big" id="sT">0<small>d</small> 00:00:00</div><div class="gs" id="sS"></div><div class="coach" id="sCo"></div>
       <div class="rule" id="sRule"></div>
       <div class="ph" id="sPh"></div>
       <div class="cnt" id="sCnt"></div>
+      <div id="sBen"></div>
       <div class="rec" id="sRec"></div>
       <div class="acts" id="sActs"></div>
     </article>
     <article class="goal cafC" id="cCaf">
       <div class="gh"><span class="gk">ZERO CAFÉ</span><span class="chip" id="cChip"></span></div>
-      <div class="big" id="cT">0<small>d</small> 00:00:00</div><div class="gs" id="cS"></div>
+      <div class="big" id="cT">0<small>d</small> 00:00:00</div><div class="gs" id="cS"></div><div class="coach" id="cCo"></div>
       <div class="rule" id="cRule"></div>
       <div class="ph" id="cPh"></div>
       <div class="cnt" id="cCnt"></div>
+      <div id="cBen"></div>
       <div class="rec" id="cRec"></div>
       <div class="acts" id="cActs"></div>
     </article>
@@ -161,6 +173,7 @@ h1 em{font-style:italic;color:var(--both)}
     <div class="seg" id="phSeg"><button data-k="fast" class="on">Jejum</button><button data-k="sugar">Açúcar</button><button data-k="coffee">Café</button></div>
     <ol class="tl" id="phList"></ol>
     <p class="note" id="phNote"></p>
+    <div class="blk"><div class="bh"><h2>Benefícios</h2><span id="phBenN"></span></div><div id="phBen"></div></div>
   </div>
 </section>
 
@@ -206,6 +219,7 @@ h1 em{font-style:italic;color:var(--both)}
       <span class="lbl">Meu porquê (aparece na hora da fome e da vontade)</span><textarea id="sWhy" rows="2" maxlength="120" placeholder="Ex: chegar seco na corrida de março"></textarea>
       <span class="lbl">Quando a fome bater, eu vou</span><div class="opt" id="sPlan" style="--c:var(--fast)"></div>
       <div id="abSet"></div></div>
+    <div class="blk"><div class="bh"><h2>Notificações e widget</h2></div><div id="ntf" style="font-size:15px;color:#d9d2c3"></div></div>
     <div class="blk"><div class="bh"><h2>Instalar no celular</h2></div><div id="inst" style="font-size:15px;color:#d9d2c3"></div></div>
     <div class="blk"><div class="bh"><h2>Backup</h2></div>
       <p class="mute" style="font-size:15px;margin-bottom:12px">Copie um backup de vez em quando. Ele também leva seus dados para o app instalado.</p>
@@ -335,7 +349,7 @@ function loadLocal(){try{const s=localStorage.getItem(KEY);if(s)return JSON.pars
 let S=hydrate(loadLocal());
 let DB=null,UID=null,saveT=null,writing=false,pendingW=false;
 function setSync(t){$("sync").textContent=t==="ok"?"salvo na conta":t==="err"?"offline":t==="saving"?"salvando…":"neste aparelho";}
-function persist(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushRemote,700);}
+function persist(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}syncSoon();clearTimeout(saveT);saveT=setTimeout(pushRemote,700);}
 async function pushRemote(){
   if(!DB||!UID)return; if(writing){pendingW=true;return;}
   writing=true;setSync("saving");
@@ -425,6 +439,10 @@ const CP=[
   feel:"Os horários que pediam café viram só pausas. A vontade é rara."},
  {h:1584,e:Infinity,t:"66+ dias",n:"Hábito formado",sci:"Na mediana do estudo de Lally (2009), 66 dias é o tempo para um comportamento novo ficar automático. Ficar sem café passou a ser o normal.",
   feel:"Um café eventual não desfaz o que foi construído, mas lembre que a tolerância está baixa: o efeito vai ser forte."}];
+const BEN={
+ fast:[{h:4,t:"Digestão concluída: a insulina começa a cair"},{h:8,t:"Corpo puxando energia do glicogênio"},{h:12,t:"Queima de gordura acelerando"},{h:14,t:"Cetonas começam a aparecer no sangue"},{h:16,t:"16 horas: a fome deixou de mandar no seu horário"},{h:18,t:"Gordura como combustível principal"},{h:24,t:"Um dia inteiro de jejum"}],
+ sugar:[{h:12,t:"Glicemia sem os picos do açúcar líquido"},{h:24,t:"Primeiro dia inteiro limpo"},{h:72,t:"Passou dos 3 dias mais difíceis"},{h:120,t:"Energia da tarde mais estável, sem o vale pós-açúcar"},{h:168,t:"Uma semana: a vontade começa a perder força"},{h:336,t:"Fígado e triglicerídeos começam a se beneficiar"},{h:504,t:"Três semanas de déficit somado, visível no espelho"},{h:720,t:"Paladar mais sensível: o doce parece mais doce"},{h:1584,t:"Hábito formado"}],
+ coffee:[{h:5,t:"Metade da cafeína do último copo já saiu"},{h:24,t:"Cafeína praticamente zerada no sangue"},{h:51,t:"Passou do pico da abstinência"},{h:96,t:"Dor de cabeça indo embora"},{h:216,t:"Abstinência encerrada para a maioria das pessoas"},{h:336,t:"Sono profundo e tolerância de volta ao normal"},{h:720,t:"Energia própria, sem depender do copo"},{h:1584,t:"Hábito formado"}]};
 const FAST_M=[12,16,20,24],SUG_M=[1,3,7,14,21,30,66,90],CAF_M=[1,3,7,14,30,66],CHAIN_M=[3,7,14,30,60,100];
 
 /* ================= JEJUM ================= */
@@ -489,6 +507,40 @@ const needN=need=>[1,2,4].filter(b=>need&b).length;
 const metas=need=>needN(need)===3?"as três metas":"as duas metas";
 
 /* ================= HOJE ================= */
+/* ---- apoio e benefícios ---- */
+function benHTML(list,h,fl){
+  if(h<0)return `<div class="ben"><div class="phk">BENEFÍCIOS QUE VOCÊ DESBLOQUEIA</div>${list.slice(0,3).map(b=>`<div class="bi nx">${b.t}</div>`).join("")}</div>`;
+  const got=list.filter(b=>h>=b.h),nx=list.find(b=>h<b.h);
+  return `<div class="ben"><div class="phk">BENEFÍCIOS · ${got.length} DE ${list.length}</div>${got.slice(-2).map(b=>`<div class="bi ok">${b.t}</div>`).join("")}${nx?`<div class="bi nx"><b>em ${fl((nx.h-h)*36e5)}</b> · ${nx.t}</div>`:""}</div>`;
+}
+const benSeen={};
+function benToast(key,list,h){const n=list.filter(b=>h>=b.h).length;if(benSeen[key]!=null&&n>benSeen[key])toast("Benefício: "+list[n-1].t);benSeen[key]=n;}
+function coachFast(f){
+  if(!f){const l=lastDone();return l&&hitOf(l)?"Último jejum cumprido. Coma bem e, quando terminar a última refeição, comece o próximo.":"Comendo agora? Sem culpa. O próximo jejum começa quando terminar a última refeição.";}
+  const h=fastH(f),g=f.goal,left=g-h;
+  if(h>=g)return h>=24?"Você foi longe. Hora de quebrar com proteína e descansar.":"Meta batida. Isso é disciplina de verdade, não sorte.";
+  if(left<=2)return `Faltam ${hm(left*36e5)}. Você já fez ${Math.floor(h/g*100)}%: não entrega agora.`;
+  if(h<4)return "Começo tranquilo. Aproveita essas horas pra se ocupar com outra coisa.";
+  if(h<12)return "Se a fome bater, ela vem em onda e passa. Água com sal e segue.";
+  return "Você está na fase em que a fome costuma diminuir. Continua firme.";
+}
+function coachAb(k,ms){
+  const d=ms/864e5,s=S[k],last=s.runs.length?s.runs[s.runs.length-1]:null;
+  if(last&&Date.now()-last.end<864e5&&d<1)return `Recaída não apaga o que você construiu. Seu recorde de ${dh(abBest(k)*864e5)} continua seu. Recomeçar é o que conta.`;
+  if(k==="sugar"){
+    if(d<.5)return "As primeiras horas são de hábito, não de fome. Cada vontade vencida enfraquece o gatilho.";
+    if(d<3)return `Dia ${Math.floor(d)+1}: o trecho mais difícil. ${d<2?"Daqui a pouco":"Amanhã"} fica mais fácil, e você já chegou até aqui.`;
+    if(d<7)return "Os dias mais difíceis ficaram pra trás. Agora é manter o embalo.";
+    if(d<30)return "O que era esforço está virando normal. Você não precisa mais de força de vontade o tempo todo.";
+    return "Você já é alguém que não toma açúcar. Agora é só seguir sendo.";
+  }
+  if(d<.5)return "A cafeína ainda está saindo do corpo. Nas próximas horas o cansaço vai cobrar, e é temporário.";
+  if(d<1)return "Começou a abstinência. Dor de cabeça agora é sinal de que está funcionando.";
+  if(d<3)return `Pico da abstinência: o mais pesado é agora e dura pouco. ${d<2?"Em 1 ou 2 dias":"Amanhã"} a cabeça já fica mais leve. Dorme cedo hoje.`;
+  if(d<9)return "Saindo da névoa. Cada dia a cabeça fica mais leve.";
+  if(d<14)return "Abstinência vencida. Repara no seu sono: ele está voltando a ser profundo.";
+  return "Sua energia agora é sua, não do copo.";
+}
 function dotStyle(I){const cols=[["--fast",1],["--sug",2],["--caf",4]].filter(x=>I.need&x[1]),n=cols.length;
   return "background:conic-gradient("+cols.map(([c,b],i)=>`${I.st&b?`var(${c})`:"#26241e"} ${(i*100/n).toFixed(2)}% ${((i+1)*100/n).toFixed(2)}%`).join(",")+")";}
 function renderMast(){
@@ -532,6 +584,7 @@ function liveFast(){
     if(fCur!==-1){fCur=-1;$("fRule").innerHTML=ruleHTML(0,Math.min(goal,24)/24,goal+"h",6);
       $("fPh").innerHTML=`<div class="phk">PRIMEIRA FASE</div><div class="phn">${FP[0].n}</div><p>Seis fases até 24h. A cada 4 horas o corpo muda de combustível, e o app mostra em qual você está e o que vem em seguida.</p>`;}
     $("fRec").innerHTML=best?`Seu recorde: <b>${hm(best*36e5)}</b>`:"";
+    $("fCo").textContent=coachFast(null);$("fBen").innerHTML=benHTML(BEN.fast,-1);benSeen.fast=null;
     return;
   }
   const el=now-f.start,h=el/36e5,k=fPhase(h),goal=f.goal||S.settings.fastGoal,P=FP[k],end=new Date(f.start+goal*36e5);
@@ -542,6 +595,7 @@ function liveFast(){
   if(fCur!==k){if(fCur>=0&&k>fCur)toast("Nova fase: "+P.n);fCur=k;
     $("fPh").innerHTML=`<div class="phk">AGORA NO CORPO</div><div class="phn">${P.n}</div><p>${P.sci}</p><div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${P.feel}</div><div class="next" id="fNext"></div>${h>=24?`<div class="warn">Acima de 24h. Com treino diário, quebre agora, com proteína.</div>`:""}`;}
   const N=FP[k+1];$("fNext").innerHTML=N?`Em <b>${hm(N.h*36e5-el)}</b>: ${N.n.toLowerCase()}.`:h<24?`Em <b>${hm(24*36e5-el)}</b>: fim do mapa, 24h.`:"";
+  $("fCo").textContent=coachFast(f);$("fBen").innerHTML=benHTML(BEN.fast,h,hm);benToast("fast",BEN.fast,h);
   $("fRec").innerHTML=best?(h<best?`Recorde: <b>${hm(best*36e5)}</b> · faltam ${hm(best*36e5-el)} para bater`:`<b>Novo recorde em andamento:</b> ${hm(el)}`):"Primeiro jejum registrado: este vira seu recorde.";
   if(h>=goal&&!f.cel&&!$("modal").classList.contains("on")){f.cel=1;persist();renderMast();goalModal(f);}
 }
@@ -562,7 +616,8 @@ function liveAb(k){
     const W=D.week();$(p+"Chip").textContent=D.scopes[s.scope].toLowerCase();
     $(p+"T").innerHTML="0<small>d</small> 00:00:00";$(p+"S").innerHTML=W.lead;$(p+"Cnt").innerHTML=cntHTML(W.c);
     if(abCur[k]!==-1){abCur[k]=-1;$(p+"Rule").innerHTML=ruleHTML(0,null,"",N0);$(p+"Ph").innerHTML=`<div class="phk">PRIMEIRA FASE</div><div class="phn">${D.ph[0].n}</div><p>${D.intro}</p>`;}
-    $(p+"Rec").innerHTML=best?`Seu recorde: <b>${dh(best*864e5)}</b>`:"";return;
+    $(p+"Rec").innerHTML=best?`Seu recorde: <b>${dh(best*864e5)}</b>`:"";
+    $(p+"Co").textContent="";$(p+"Ben").innerHTML=benHTML(BEN[k],-1);benSeen[k]=null;return;
   }
   const ms=now-s.start,h=ms/36e5,i=abPhase(k,h),P=D.ph[i],d=ms/864e5,nm=D.miles.find(m=>m>d);
   $(p+"Chip").textContent="fase "+(i+1)+" de "+N0;
@@ -574,6 +629,7 @@ function liveAb(k){
   if(abCur[k]!==i){if(abCur[k]>=0&&i>abCur[k])toast("Nova fase: "+P.n);abCur[k]=i;
     $(p+"Ph").innerHTML=`<div class="phk">AGORA NO CORPO · ${P.t.toUpperCase()}</div><div class="phn">${P.n}</div><p>${P.sci}</p><div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${D.feel(P,i)}</div><div class="next" id="${p}Next"></div>`;}
   const N=D.ph[i+1];$(p+"Next").innerHTML=N?`Em <b>${dh(N.h*36e5-ms)}</b>: ${N.n.toLowerCase()}.`:"";
+  $(p+"Co").textContent=coachAb(k,ms);$(p+"Ben").innerHTML=benHTML(BEN[k],h,dh);benToast(k,BEN[k],h);
   $(p+"Rec").innerHTML=best>d+1e-6?`Recorde: <b>${dh(best*864e5)}</b> · faltam ${dh((best-d)*864e5)} para bater`:(s.runs.length?`<b>Novo recorde em andamento.</b>`:"Primeira vez: cada hora já é recorde.");
 }
 
@@ -706,6 +762,8 @@ function renderPhases(){
   $("phList").innerHTML=L.map((p,i)=>{const cls=k<0?"fut":i<k?"done":i===k?"cur":"fut";const t=ab?p.t:p.h+"–"+p.e+"h";
     const when=cls==="cur"?"VOCÊ ESTÁ AQUI · "+t:cls==="fut"&&k>=0?"em "+(ab?dh(p.h*36e5-h*36e5):hm(p.h*36e5-h*36e5))+" · "+t:t;
     return `<li class="st ${cls}" style="--c:var(${col})"><div class="dot"></div><div><small>${when}</small><h3>${p.n}</h3><p>${p.sci}</p>${cls==="cur"?`<div class="feel"><b>O QUE VOCÊ PODE SENTIR</b>${ab?ab.feel(p,i):p.feel}</div>`:""}</div></li>`;}).join("");
+  const BL=BEN[ab?phK:"fast"],gotN=h<0?0:BL.filter(b=>h>=b.h).length;$("phBenN").textContent=gotN+" de "+BL.length;
+  $("phBen").innerHTML=BL.map(b=>{const g=h>=0&&h>=b.h,t=ab?(b.h<24?b.h+" h":b.h%24===0?(b.h/24)+(b.h===24?" dia":" dias"):dh(b.h*36e5)):b.h+"h";return `<div class="bi ${g?"ok":"nx"}" style="--c:var(${col})">${b.t}<small>${g?"conquistado":h>=0?"em "+(ab?dh((b.h-h)*36e5):hm((b.h-h)*36e5))+" · "+t:t}</small></div>`;}).join("");
   $("phNote").textContent=!ab?"Faixas médias. O ritmo real depende do que você comeu antes, do treino e do sono.":phK==="coffee"?"Faixas da revisão de Juliano e Griffiths (2004) sobre abstinência de cafeína. A intensidade depende de quanto você tomava por dia.":"Faixas aproximadas, baseadas em estudos de redução de açúcar e de formação de hábito. Cada pessoa tem o seu ritmo.";
 }
 
@@ -740,7 +798,7 @@ function renderProg(){
   pills("sPlan",PLANS,i=>(S.settings.plan||0)===i,i=>{S.settings.plan=i;persist();renderProg();});
   ABK.forEach(k=>{const D=AB[k],keys=Object.keys(D.scopes);pills("sc_"+k,keys.map(x=>D.scopes[x]),i=>keys[i]===S[k].scope,i=>{S[k].scope=keys[i];persist();renderAll();});if(document.activeElement!==$("bs_"+k))$("bs_"+k).value=S[k].base;});
   if(document.activeElement!==$("sWhy"))$("sWhy").value=S.settings.why||"";
-  renderInstall();
+  renderInstall();renderNtf();
 }
 let deferredPrompt=null;
 function renderInstall(){
@@ -826,6 +884,55 @@ function saveWeight(){
   if(isNew){const dmg=A?A.fat-prev:0;toast(dmg>.005?Math.round(dmg*1000)+" g de gordura a menos na conta":"Pesagem registrada");}else toast("Pesagem atualizada");
 }
 
+/* ================= APP ANDROID: notificações e widget ================= */
+const NATIVE=()=>window.Native&&typeof window.Native.sync==="function";
+let syncT=null;
+function syncSoon(){if(!NATIVE())return;clearTimeout(syncT);syncT=setTimeout(nativeSync,400);}
+function nativePayload(){
+  const now=Date.now(),f=activeFast(),C=chainInfo(),ev=[],on=S.settings.notif!==false;
+  const add=(at,title,text,acts)=>{if(at>now+30e3&&at<now+4*864e5)ev.push({at:Math.round(at),title,text,acts:acts||[]});};
+  if(on){
+    if(f){
+      FP.forEach((p,i)=>{if(i>0)add(f.start+p.h*36e5,"Jejum: "+p.n.toLowerCase(),p.feel,[["Fome · respirar","urge:fast"]]);});
+      BEN.fast.forEach(b=>add(f.start+b.h*36e5,"Benefício do jejum",b.t));
+      if(f.goal>4)add(f.start+(f.goal-2)*36e5,"Faltam 2 horas","Você já passou da parte difícil. Se a fome bater, respira 1 minuto.",[["Fome · respirar","urge:fast"]]);
+      add(f.start+f.goal*36e5,`Meta de ${f.goal}h cumprida`,"Disciplina de verdade. Pode quebrar agora, com proteína, ou seguir.",[["Encerrar jejum","end:fast"],["Seguir","dismiss"]]);
+      if(f.goal<24)add(f.start+24*36e5,"24 horas de jejum","Com treino diário, hora de quebrar com proteína.",[["Encerrar jejum","end:fast"]]);
+    }
+    ABK.forEach(k=>{if(!abOn(k))return;const D=AB[k],st=S[k].start;
+      D.ph.forEach((p,i)=>{if(i>0)add(st+p.h*36e5,D.name+": "+p.n.toLowerCase(),D.feel(p,i),[["Vontade · respirar","urge:"+k]]);});
+      BEN[k].forEach(b=>add(st+b.h*36e5,"Benefício · "+D.name.toLowerCase(),b.t));
+      D.miles.forEach(m=>add(st+m*864e5,`${m} ${plural(m,"dia","dias")} sem ${D.what}`,"Marco alcançado. Abra pra ver o que já mudou no corpo.",[["Abrir","open"]]));
+      for(let i=0;i<4;i++){const t=new Date();t.setDate(t.getDate()+i);t.setHours(8,0,0,0);add(+t,D.name+" · dia "+(Math.floor((t-st)/864e5)+1),coachAb(k,t-st),[["Vontade · respirar","urge:"+k]]);}
+    });
+    for(let i=0;i<4;i++){const t=new Date();t.setDate(t.getDate()+i);t.setHours(20,30,0,0);
+      if(i===0){if(!C.todayDone&&(f||ABK.some(abOn))){const miss=[];if(!(C.T.st&1))miss.push("o jejum até a meta");ABK.forEach(k=>{if((C.T.need&BIT[k])&&!(C.T.st&BIT[k]))miss.push(AB[k].name.toLowerCase());});
+        add(+t,C.n?`Corrente de ${C.n} ${plural(C.n,"dia","dias")} em jogo`:"Feche o dia com as metas",miss.length?"Falta: "+miss.join(", ")+".":"Confira suas metas antes de dormir.",[["Abrir","open"]]);}}
+      else add(+t,"Como estão as metas hoje?","Confira se o dia entra na corrente antes de dormir.",[["Abrir","open"]]);}
+  }
+  ev.sort((a,b)=>a.at-b.at);const M=[];
+  ev.forEach(e=>{const l=M[M.length-1];if(l&&e.at-l.at<6e4){l.text+="\n"+e.title+": "+e.text;if(!l.acts.length)l.acts=e.acts;}else M.push(e);});
+  const ph=L=>L.map(p=>[p.h,p.n]);
+  return {notif:on,events:M.slice(0,40),
+    w:{fast:f?{start:f.start,goal:f.goal,phases:ph(FP)}:null,lastEnd:(lastDone()||{}).end||0,
+       sugar:abOn("sugar")?{start:S.sugar.start,phases:ph(SP)}:null,coffee:abOn("coffee")?{start:S.coffee.start,phases:ph(CP)}:null,
+       chain:C.n,todayDone:C.todayDone}};
+}
+function nativeSync(){if(!NATIVE())return;try{window.Native.sync(JSON.stringify(nativePayload()));}catch(e){}}
+window.nativeAction=a=>{a=String(a||"");if(curView!=="hoje")show("hoje");closeModal();
+  if(a.indexOf("urge:")===0){const k=a.slice(5);urgeModal(k==="fast"?"fast":AB[k]?k:"fast");}
+  else if(a==="end:fast"){if(activeFast())tryEnd();}};
+function renderNtf(){
+  const el=$("ntf");if(!el)return;
+  if(!NATIVE()){el.innerHTML="<p>Notificações com botões e o widget da tela inicial funcionam no app instalado (APK). Baixe no bloco abaixo.</p>";return;}
+  let ok=true;try{ok=window.Native.canNotify();}catch(e){}
+  el.innerHTML=`<p style="margin-bottom:10px">Avisos de fase, benefícios, marcos, apoio de manhã e lembrete da corrente às 20h30. Enquanto uma meta está ativa, uma notificação fixa mostra o cronômetro com botões de fome e vontade.</p>
+    <div class="opt" id="ntfO" style="--c:var(--both)"></div>${ok?"":`<div style="margin-top:12px"><button class="btn" id="ntfP">Permitir notificações</button></div>`}
+    <p class="mute" style="margin-top:12px">Widget: segure o dedo na tela inicial → Widgets → Jornada.</p>`;
+  pills("ntfO",["Ligadas","Desligadas"],i=>(S.settings.notif!==false)===(i===0),i=>{S.settings.notif=i===0;persist();renderNtf();});
+  if($("ntfP"))$("ntfP").onclick=()=>{try{window.Native.askNotify();}catch(e){}setTimeout(renderNtf,1500);};
+}
+
 /* ================= MODAL ================= */
 function modal(html){$("mbox").innerHTML=html;$("modal").classList.add("on");$("mbox").scrollTop=0;}
 function closeModal(){clearTimeout(urgeT);$("modal").classList.remove("on");}
@@ -871,7 +978,8 @@ function tick(){
 $("wDate").value=today();
 renderAll();
 setInterval(tick,1000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderAll();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderAll();nativeSync();}});
+nativeSync();
 initRemote();
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window.self)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
 }

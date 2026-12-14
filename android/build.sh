@@ -7,14 +7,14 @@ SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 BT="$SDK/build-tools/$(ls "$SDK/build-tools" | sort -V | tail -1)"
 JAR="$(ls -d "$SDK"/platforms/android-[0-9][0-9] | sort -V | tail -1)/android.jar"
 VC="${VERSION_CODE:-1}"
-rm -rf build && mkdir -p build/obj build/dex
+rm -rf build && mkdir -p build/obj build/dex build/gen
 python3 android/prep.py
 
 "$BT/aapt2" compile --dir android/res -o build/res.zip
 "$BT/aapt2" link -o build/base.apk -I "$JAR" --manifest android/AndroidManifest.xml -A build/assets \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code "$VC" --version-name "3.$VC" build/res.zip
+  --min-sdk-version 24 --target-sdk-version 34 --version-code "$VC" --version-name "3.$VC" --java build/gen build/res.zip
 
-javac -source 1.8 -target 1.8 -bootclasspath "$JAR" -d build/obj $(find android/src -name '*.java')
+javac -source 1.8 -target 1.8 -bootclasspath "$JAR" -d build/obj $(find android/src build/gen -name '*.java')
 "$BT/d8" --min-api 24 --lib "$JAR" --output build/dex $(find build/obj -name '*.class')
 
 cp build/base.apk build/unaligned.apk
