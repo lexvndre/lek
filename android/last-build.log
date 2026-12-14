@@ -9,31 +9,31 @@
 ++ tail -1
 ++ ls -d /usr/local/lib/android/sdk/platforms/android-34 /usr/local/lib/android/sdk/platforms/android-35 /usr/local/lib/android/sdk/platforms/android-36
 + JAR=/usr/local/lib/android/sdk/platforms/android-36/android.jar
-+ VC=5
++ VC=6
 + rm -rf build
-+ mkdir -p build/obj build/dex
++ mkdir -p build/obj build/dex build/gen
 + python3 android/prep.py
-assets prontos: 87284 bytes
+assets prontos: 97744 bytes
 + /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 compile --dir android/res -o build/res.zip
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o build/base.apk -I /usr/local/lib/android/sdk/platforms/android-36/android.jar --manifest android/AndroidManifest.xml -A build/assets --min-sdk-version 24 --target-sdk-version 34 --version-code 5 --version-name 3.5 build/res.zip
-++ find android/src -name '*.java'
-+ javac -source 1.8 -target 1.8 -bootclasspath /usr/local/lib/android/sdk/platforms/android-36/android.jar -d build/obj android/src/br/lek/jornada/MainActivity.java
-Note: android/src/br/lek/jornada/MainActivity.java uses or overrides a deprecated API.
++ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o build/base.apk -I /usr/local/lib/android/sdk/platforms/android-36/android.jar --manifest android/AndroidManifest.xml -A build/assets --min-sdk-version 24 --target-sdk-version 34 --version-code 6 --version-name 3.6 --java build/gen build/res.zip
+++ find android/src build/gen -name '*.java'
++ javac -source 1.8 -target 1.8 -bootclasspath /usr/local/lib/android/sdk/platforms/android-36/android.jar -d build/obj android/src/br/lek/jornada/Jornada.java android/src/br/lek/jornada/MainActivity.java android/src/br/lek/jornada/JornadaWidget.java android/src/br/lek/jornada/BootReceiver.java android/src/br/lek/jornada/AlarmReceiver.java build/gen/br/lek/jornada/R.java
+Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 ++ find build/obj -name '*.class'
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/d8 --min-api 24 --lib /usr/local/lib/android/sdk/platforms/android-36/android.jar --output build/dex 'build/obj/br/lek/jornada/MainActivity$2.class' 'build/obj/br/lek/jornada/MainActivity$1.class' build/obj/br/lek/jornada/MainActivity.class
++ /usr/local/lib/android/sdk/build-tools/37.0.0/d8 --min-api 24 --lib /usr/local/lib/android/sdk/platforms/android-36/android.jar --output build/dex 'build/obj/br/lek/jornada/MainActivity$Bridge$1.class' build/obj/br/lek/jornada/JornadaWidget.class 'build/obj/br/lek/jornada/R$drawable.class' 'build/obj/br/lek/jornada/R$xml.class' build/obj/br/lek/jornada/BootReceiver.class build/obj/br/lek/jornada/Jornada.class 'build/obj/br/lek/jornada/MainActivity$Bridge.class' build/obj/br/lek/jornada/AlarmReceiver.class 'build/obj/br/lek/jornada/R$id.class' 'build/obj/br/lek/jornada/MainActivity$2.class' 'build/obj/br/lek/jornada/MainActivity$1.class' build/obj/br/lek/jornada/MainActivity.class 'build/obj/br/lek/jornada/R$mipmap.class' 'build/obj/br/lek/jornada/R$string.class' 'build/obj/br/lek/jornada/R$layout.class' build/obj/br/lek/jornada/R.class
 + cp build/base.apk build/unaligned.apk
 + cd build/dex
 + zip -j ../unaligned.apk classes.dex
-  adding: classes.dex (deflated 45%)
+  adding: classes.dex (deflated 48%)
 + /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f -p 4 build/unaligned.apk build/aligned.apk
 + mkdir -p android/out
 + cp build/aligned.apk android/out/jornada-unsigned.apk
 + cp /usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar android/out/apksigner.jar
 + ls -la android/out/
-total 1436
-drwxr-xr-x 2 runner runner    4096 Dec 13 23:58 .
-drwxr-xr-x 6 runner runner    4096 Dec 13 23:58 ..
--rwxr-xr-x 1 runner runner 1181416 Dec 13 23:59 apksigner.jar
--rw-r--r-- 1 runner runner  277540 Dec 13 23:59 jornada-unsigned.apk
+total 1452
+drwxr-xr-x 2 runner runner    4096 Dec 14 00:06 .
+drwxr-xr-x 6 runner runner    4096 Dec 14 00:06 ..
+-rwxr-xr-x 1 runner runner 1181416 Dec 14 00:06 apksigner.jar
+-rw-r--r-- 1 runner runner  293715 Dec 14 00:06 jornada-unsigned.apk
 exit=0
